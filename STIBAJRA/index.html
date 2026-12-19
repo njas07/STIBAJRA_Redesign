@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>STIBAJRA • SMK TI Bali Global Jimbaran</title>
+<link rel="icon" href="assets/logo-original.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('stibajra-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/gsap.min.js"></script>
+<script defer src="assets/SplitText.min.js"></script>
+<script defer src="assets/ScrambleTextPlugin.min.js"></script>
+<script defer src="assets/motion.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body class="home">
+<div id="intro" hidden aria-hidden="true">
+ <img src="assets/logo-original.png" width="512" height="512" alt="">
+ <strong>SMK TI Bali Global Jimbaran</strong>
+ <i></i>
+</div>
+<header>
+ <a class="brand" href="index.html"><img src="assets/logo-original.png" width="512" height="512" alt="SMK TI Bali Global Jimbaran"></a>
+ <nav id="links">
+  <a href="index.html#profil">Profil</a><a id="program-link" href="index.html#jurusan" aria-expanded="false" aria-controls="program-list">Jurusan</a>
+  <a href="kalender.html">Kalender Akademik</a><a href="pengumuman.html">Pengumuman</a>
+  <a href="https://smktibg-jimbaran.sch.id/tenaga-pendidik-dan-kependidikan-smk-ti-bali-global-jimbaran/">Tenaga Pendidik dan Kependidikan</a>
+  <a href="https://smktibg-jimbaran.sch.id/PPDB-Online/">SPMB Online</a>
+  <a class="mobile" href="dashboard.html">Portal siswa · Demo</a>
+ </nav>
+ <div class="controls">
+  <button id="theme" aria-label="Mode gelap">
+   <span aria-hidden="true" class="knob">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+     <g class="sun"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+     <path class="moon" d="M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2"/>
+    </svg>
+   </span>
+  </button>
+  <a class="btn desktop" href="dashboard.html" title="Buka demo portal siswa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>Login</a>
+  <button class="mobile" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button>
+ </div>
+</header>
+<main>
+ <section class="hero" aria-label="Selamat datang">
+  <div class="scenery" aria-hidden="true">
+   <video muted playsinline preload="auto" poster="assets/kampus.webp">
+    <source src="assets/halo-stivers.mp4" type="video/mp4">
+    <source src="assets/halo-stivers.webm" type="video/webm">
+   </video>
+   <img hidden src="assets/kampus.webp" alt="Gedung sekolah">
+   <img hidden src="assets/siswa6.webp" alt="Kegiatan bersama siswa">
+   <img hidden src="assets/kelas.webp" alt="Ruang kelas">
+   <img hidden src="assets/siswa4.webp" alt="Keluarga sekolah">
+   <img hidden src="assets/cafe.webp" alt="After Class Cafe">
+  </div>
+  <div class="welcome">
+   <div class="location">Halo, Stivers!</div>
+   <h1>SMK TI Bali Global<br><em>Jimbaran</em></h1>
+   <p>Kenali lima jurusan di SMK TI Bali Global Jimbaran, dari pengembangan gim hingga bisnis digital.</p>
+   <div class="actions"><a href="#jurusan">Jelajahi jurusan <span aria-hidden="true">&#8599;</span></a><a href="#ppdb">Pendaftaran siswa</a></div>
+  </div>
+  <div class="playbar">
+   <button id="pause" aria-label="Jeda tayangan">&#8545;</button>
+   <button id="replay" aria-label="Putar ulang video pembuka" title="Putar ulang video pembuka">&#8635;</button>
+   <span id="scene">Pembuka</span>
+   <div class="rail"><i></i></div>
+   <button id="prev" aria-label="Foto sebelumnya">&#8592;</button>
+   <button id="next" aria-label="Foto berikutnya">&#8594;</button>
+  </div>
+ </section>
+ <div class="explore">
+ <section id="jurusan">
+  <h2>SMK PILIHAN TERBAIK UNTUKMU, DENGAN JURUSAN TERKEMUKA</h2>
+  <div class="courses">
+   <a class="course" href="https://smktibg-jimbaran.sch.id/kompetensi-keahlian/jurusan-pplg/">
+    <h3>PPLG</h3><p>Pengembangan Perangkat Lunak dan Gim</p>
+    <svg viewBox="0 0 200 132" aria-hidden="true" fill="url(#metal0)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+     <defs><linearGradient id="metal0" x2=".35" y2="1"><stop stop-color="var(--ink)" stop-opacity=".22"/><stop offset=".52" stop-color="var(--navy)" stop-opacity=".6"/><stop offset="1" stop-color="var(--navy)"/></linearGradient></defs>
+     <rect x="32" y="18" width="136" height="91" rx="9"/><path d="M32 37H168M44 28h4m6 0h4m6 0h4"/><path class="detail" d="m82 56-19 15 19 15m36-30 19 15-19 15M106 49 94 93"/>
+    </svg>
+   </a>
+   <a class="course" href="https://smktibg-jimbaran.sch.id/jurusan-tjkt/">
+    <h3>TJKT</h3><p>Teknik Jaringan Komputer dan Telekomunikasi</p>
+    <svg viewBox="0 0 200 132" aria-hidden="true" fill="url(#metal1)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+     <defs><linearGradient id="metal1" x2=".35" y2="1"><stop stop-color="var(--ink)" stop-opacity=".22"/><stop offset=".52" stop-color="var(--navy)" stop-opacity=".6"/><stop offset="1" stop-color="var(--navy)"/></linearGradient></defs>
+     <path d="M100 38v23M45 96V66h110v30M100 66v30"/><rect x="81" y="16" width="38" height="25" rx="5"/><path class="detail" d="M92 28h16"/><rect x="26" y="84" width="38" height="25" rx="5"/><path class="detail" d="M37 96h16"/><rect x="81" y="84" width="38" height="25" rx="5"/><path class="detail" d="M92 96h16"/><rect x="136" y="84" width="38" height="25" rx="5"/><path class="detail" d="M147 96h16"/>
+    </svg>
+   </a>
+   <a class="course" href="https://smktibg-jimbaran.sch.id/jurusan-dkv/">
+    <h3>DKV</h3><p>Desain Komunikasi Visual</p>
+    <svg viewBox="0 0 200 132" aria-hidden="true" fill="url(#metal2)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+     <defs><linearGradient id="metal2" x2=".35" y2="1"><stop stop-color="var(--ink)" stop-opacity=".22"/><stop offset=".52" stop-color="var(--navy)" stop-opacity=".6"/><stop offset="1" stop-color="var(--navy)"/></linearGradient></defs>
+     <path fill="none" d="M21 89Q100-48 179 89M22 20H178"/><path d="M95 15h10v10H95zM16 84h10v10H16zM174 84h10v10h-10z"/><path d="M100 32 69 78l15 23h32l15-23Z"/><path class="detail" d="M100 32v34M84 108h32"/><circle cx="100" cy="73" r="7"/>
+    </svg>
+   </a>
+   <a class="course" href="https://smktibg-jimbaran.sch.id/jurusan-akl/">
+    <h3>AKL</h3><p>Akuntansi dan Keuangan Lembaga</p>
+    <svg viewBox="0 0 200 132" aria-hidden="true" fill="url(#metal3)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+     <defs><linearGradient id="metal3" x2=".35" y2="1"><stop stop-color="var(--ink)" stop-opacity=".22"/><stop offset=".52" stop-color="var(--navy)" stop-opacity=".6"/><stop offset="1" stop-color="var(--navy)"/></linearGradient></defs>
+     <g transform="translate(62 10) rotate(-9 40 55)"><rect width="76" height="111" rx="10"/><rect x="9" y="10" width="58" height="22" rx="4"/><rect x="10" y="42" width="14" height="10" rx="2"/><rect x="30" y="42" width="14" height="10" rx="2"/><rect x="50" y="42" width="14" height="10" rx="2"/><rect x="10" y="58" width="14" height="10" rx="2"/><rect x="30" y="58" width="14" height="10" rx="2"/><rect x="50" y="58" width="14" height="10" rx="2"/><rect x="10" y="74" width="14" height="10" rx="2"/><rect x="30" y="74" width="14" height="10" rx="2"/><rect x="50" y="74" width="14" height="10" rx="2"/><rect x="10" y="90" width="14" height="10" rx="2"/><rect x="30" y="90" width="14" height="10" rx="2"/><rect x="50" y="90" width="14" height="10" rx="2"/><path class="detail" d="M41 21h16"/></g>
+    </svg>
+   </a>
+   <a class="course" href="https://smktibg-jimbaran.sch.id/jurusan-bisnis-digital/">
+    <h3>BD</h3><p>Bisnis Digital</p>
+    <svg viewBox="0 0 200 132" aria-hidden="true" fill="url(#metal4)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+     <defs><linearGradient id="metal4" x2=".35" y2="1"><stop stop-color="var(--ink)" stop-opacity=".22"/><stop offset=".52" stop-color="var(--navy)" stop-opacity=".6"/><stop offset="1" stop-color="var(--navy)"/></linearGradient></defs>
+     <path d="M52 44h96l7 58q1 10-10 10H55q-11 0-10-10Z"/><path fill="none" d="M79 53V35a21 21 0 0 1 42 0v18"/><path class="detail" d="m73 91 20-17 13 9 22-21m-14 0h14v14"/>
+    </svg>
+   </a>
+  </div>
+ </section>
+ <section id="profil">
+  <h2>Mengenal STIBAJRA</h2>
+  <p>Sejak 2015, SMK TI Bali Global Jimbaran membuka kesempatan bagi siswa di Badung untuk belajar teknologi dan bisnis.</p>
+  <div class="school-story">
+   <img src="assets/siswa4.webp" loading="lazy" alt="Siswa SMK TI Bali Global Jimbaran di depan gedung sekolah">
+   <div>
+    <details open><summary>Sejarah sekolah</summary><p>SMK TI Bali Global pertama berdiri di Denpasar pada 2006. Pada 2015, sekolah di Jimbaran dibuka untuk memenuhi kebutuhan pendidikan komputer dan informatika di Badung.</p></details>
+    <details><summary>Sambutan kepala sekolah</summary><p>Sambutan akan dimuat setelah mendapat persetujuan sekolah.</p></details>
+    <details><summary>Visi dan misi</summary><p>Dokumen visi dan misi sedang menunggu verifikasi sekolah.</p></details>
+    <details><summary>Akreditasi</summary><p>Status akreditasi terbaru akan ditampilkan setelah diverifikasi.</p></details>
+   </div>
+  </div>
+ </section>
+ <section id="fasilitas">
+  <h2>Ruang untuk belajar dan berkarya</h2>
+  <p>Siswa dapat menggunakan ruang kelas, laboratorium, dan perpustakaan sekolah.</p>
+  <div class="spaces">
+   <figure><img loading="lazy" src="assets/kelas.webp" alt="Deretan meja belajar di ruang kelas"><figcaption>Ruang kelas</figcaption></figure>
+   <figure><img loading="lazy" src="assets/cafe.webp" alt="Area duduk dan meja di kafe sekolah"><figcaption>After Class Cafe</figcaption></figure>
+  </div>
+ </section>
+ <section id="prestasi">
+  <h2>Cerita &amp; prestasi sekolah</h2>
+  <figure>
+   <img loading="lazy" src="assets/persami.webp" alt="Siswa dan pembina Pramuka berfoto bersama di lapangan saat Persami">
+   <figcaption>Perkemahan Sabtu Minggu (Persami)</figcaption>
+  </figure>
+  <p>Dari perkemahan Pramuka hingga kompetisi, ikuti kegiatan dan pencapaian siswa SMK TI Bali Global Jimbaran.</p>
+  <a class="story-link" href="https://smktibg-jimbaran.sch.id/prestasi-siswa/">Lihat prestasi siswa <span aria-hidden="true">&#8599;</span></a>
+ </section>
+ <section id="ppdb">
+  <h2>Mulai perjalananmu di STIBAJRA</h2>
+  <p>Periksa persyaratan, alur, jadwal, dan biaya pendaftaran di portal SPMB. Hubungi Humas jika ada yang ingin kamu tanyakan.</p>
+  <div class="enroll-actions">
+   <a class="btn" href="https://smktibg-jimbaran.sch.id/PPDB-Online/">Daftar melalui SPMB</a>
+   <a href="https://wa.me/6287765081792">Tanya Humas</a>
+  </div>
+ </section>
+ </div>
+</main>
+<footer class="school-footer">
+ <div class="contact">
+  <div class="footer-brand"><img src="assets/logo-original.png" width="84" height="84" alt="" loading="lazy">
+  <h2>SMK TI Bali Global Jimbaran</h2></div>
+  <h3 class="location-title">Lokasi sekolah</h3>
+  <address>Jl. Raya Kampus Udayana No. 20, Jimbaran<br>Kuta Selatan, Badung, Bali 80361</address>
+  <a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=SMK+TI+Bali+Global+Jimbaran" target="_blank" rel="noopener">Petunjuk arah <span aria-hidden="true">&#8599;</span></a>
+  <nav aria-label="Media sosial dan kontak sekolah">
+   <a href="https://www.facebook.com/SMKTIJimbaran/" aria-label="Facebook" title="Facebook"><span aria-hidden="true">&#xf09a;</span></a>
+   <a href="https://x.com/SMKTI_Jimbaran" aria-label="X" title="X"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M2 2h6.5l5.1 7.1L19.8 2H22l-7.4 8.5L23 22h-6.6l-5.6-7.8L4 22H1.7l8.1-9.3ZM5.2 3.6l12 16.8h2.6L7.7 3.6Z"/></svg></a>
+   <a href="https://www.instagram.com/smktibgjimbaran/" aria-label="Instagram" title="Instagram"><span aria-hidden="true">&#xf16d;</span></a>
+  </nav>
+ </div>
+ <div class="school-map">
+  <iframe loading="lazy" title="Peta SMK TI Bali Global Jimbaran" width="680" height="320" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+  src="https://maps.google.com/maps?hl=id&amp;q=smk%20ti%20bali%20global%20jimbaran&amp;t=m&amp;z=17&amp;output=embed&amp;iwloc=near"></iframe>
+ </div>
+ <div class="footer-end">
+  <small>&copy; SMK TI Bali Global Jimbaran</small>
+  <nav aria-label="Tautan cepat">
+   <a href="index.html#jurusan">Jurusan</a>
+   <a href="kalender.html">Kalender</a>
+   <a href="pengumuman.html">Pengumuman</a>
+  </nav>
+ </div>
+</footer>
+<aside class="help-dock" aria-label="Bantuan">
+ <button class="help-chat" aria-controls="help-panel" aria-expanded="false" aria-label="Bantuan WhatsApp">
+  <span class="help-copy">Butuh bantuan?<strong>Hubungi kami</strong></span>
+  <span class="help-icon" aria-hidden="true"><span>&#xf232;</span></span>
+ </button>
+ <div id="help-panel" inert>
+  <div class="help-heading"><strong>Hubungi kami</strong><p>Ada pertanyaan tentang sekolah atau pendaftaran?</p></div>
+  <a href="https://wa.me/6287765081792" target="_blank" rel="noopener"><span aria-hidden="true">&#xf232;</span>Chat dengan Humas</a>
+  <button class="help-move">Pindahkan ke kiri</button>
+ </div>
+</aside>
+</body>
+</html>

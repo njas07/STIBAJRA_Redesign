@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalender Akademik | SMK TI Bali Global Jimbaran</title>
+<link rel="icon" href="assets/logo-original.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('stibajra-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/gsap.min.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body class="bulletin">
+<header>
+ <a class="brand" href="index.html"><img src="assets/logo-original.png" width="512" height="512" alt="SMK TI Bali Global Jimbaran"></a>
+ <nav id="links">
+  <a href="index.html#profil">Profil</a><a id="program-link" href="index.html#jurusan" aria-expanded="false" aria-controls="program-list">Jurusan</a>
+  <a href="kalender.html">Kalender Akademik</a><a href="pengumuman.html">Pengumuman</a>
+  <a href="https://smktibg-jimbaran.sch.id/tenaga-pendidik-dan-kependidikan-smk-ti-bali-global-jimbaran/">Tenaga Pendidik dan Kependidikan</a>
+  <a href="https://smktibg-jimbaran.sch.id/PPDB-Online/">SPMB Online</a>
+  <a class="mobile" href="dashboard.html">Portal siswa · Demo</a>
+ </nav>
+ <div class="controls">
+  <button id="theme" aria-label="Mode gelap">
+   <span aria-hidden="true" class="knob">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+     <g class="sun"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+     <path class="moon" d="M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2"/>
+    </svg>
+   </span>
+  </button>
+  <a class="btn desktop" href="dashboard.html" title="Buka demo portal siswa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>Login</a>
+  <button class="mobile" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button>
+ </div>
+</header>
+<main>
+ <section>
+  <a class="back" href="index.html">&larr; Beranda</a>
+  <h1>Kalender Akademik</h1>
+  <p>Agenda sekolah dan hari suci di Bali. Tanggal kegiatan menunggu jadwal resmi sekolah.</p>
+  <div class="filters"><button>Semua</button><button>Sekolah</button><button>Kalender Bali</button></div>
+  <div class="entries">
+   <article data-tags="Sekolah"><small>Sekolah</small><h2>Penilaian dan rapor</h2><p>Penilaian tengah semester (PTS), penilaian akhir semester (PAS), dan pembagian rapor.</p></article>
+   <article data-tags="Sekolah"><small>Sekolah</small><h2>Praktik kerja lapangan (PKL)</h2><p>Jadwal keberangkatan dan kepulangan siswa akan diumumkan oleh sekolah.</p></article>
+   <article data-tags="Kalender Bali"><small>Kalender Bali</small><h2>Purnama, Tilem, dan Kajeng Kliwon</h2><p>Jadwal persembahyangan dan kegiatan di sekolah.</p></article>
+   <article data-tags="Kalender Bali"><small>Kalender Bali</small><h2>Galungan, Kuningan, dan Nyepi</h2><p>Periksa halaman <a href="pengumuman.html">Pengumuman</a> untuk informasi libur sekolah.</p></article>
+  </div>
+ </section>
+</main>
+<footer class="school-footer">
+ <div class="contact">
+  <div class="footer-brand"><img src="assets/logo-original.png" width="84" height="84" alt="" loading="lazy">
+  <h2>SMK TI Bali Global Jimbaran</h2></div>
+  <h3 class="location-title">Lokasi sekolah</h3>
+  <address>Jl. Raya Kampus Udayana No. 20, Jimbaran<br>Kuta Selatan, Badung, Bali 80361</address>
+  <a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=SMK+TI+Bali+Global+Jimbaran" target="_blank" rel="noopener">Petunjuk arah <span aria-hidden="true">&#8599;</span></a>
+  <nav aria-label="Media sosial dan kontak sekolah">
+   <a href="https://www.facebook.com/SMKTIJimbaran/" aria-label="Facebook" title="Facebook"><span aria-hidden="true">&#xf09a;</span></a>
+   <a href="https://x.com/SMKTI_Jimbaran" aria-label="X" title="X"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M2 2h6.5l5.1 7.1L19.8 2H22l-7.4 8.5L23 22h-6.6l-5.6-7.8L4 22H1.7l8.1-9.3ZM5.2 3.6l12 16.8h2.6L7.7 3.6Z"/></svg></a>
+   <a href="https://www.instagram.com/smktibgjimbaran/" aria-label="Instagram" title="Instagram"><span aria-hidden="true">&#xf16d;</span></a>
+  </nav>
+ </div>
+ <div class="school-map">
+  <iframe loading="lazy" title="Peta SMK TI Bali Global Jimbaran" width="680" height="320" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+  src="https://maps.google.com/maps?hl=id&amp;q=smk%20ti%20bali%20global%20jimbaran&amp;t=m&amp;z=17&amp;output=embed&amp;iwloc=near"></iframe>
+ </div>
+ <div class="footer-end">
+  <small>&copy; SMK TI Bali Global Jimbaran</small>
+  <nav aria-label="Tautan cepat">
+   <a href="index.html#jurusan">Jurusan</a>
+   <a href="kalender.html">Kalender</a>
+   <a href="pengumuman.html">Pengumuman</a>
+  </nav>
+ </div>
+</footer>
+<aside class="help-dock" aria-label="Bantuan">
+ <button class="help-chat" aria-controls="help-panel" aria-expanded="false" aria-label="Bantuan WhatsApp">
+  <span class="help-copy">Butuh bantuan?<strong>Hubungi kami</strong></span>
+  <span class="help-icon" aria-hidden="true"><span>&#xf232;</span></span>
+ </button>
+ <div id="help-panel" inert>
+  <div class="help-heading"><strong>Hubungi kami</strong><p>Ada pertanyaan tentang sekolah atau pendaftaran?</p></div>
+  <a href="https://wa.me/6287765081792" target="_blank" rel="noopener"><span aria-hidden="true">&#xf232;</span>Chat dengan Humas</a>
+  <button class="help-move">Pindahkan ke kiri</button>
+ </div>
+</aside>
+</body>
+</html>

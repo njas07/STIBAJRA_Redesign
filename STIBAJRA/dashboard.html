@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>STIBAJRA • Portal siswa · Demo</title>
+<link rel="icon" href="assets/logo-original.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('stibajra-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/gsap.min.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body class="portal">
+<div id="intro" hidden aria-hidden="true"><img src="assets/logo-original.png" alt=""><strong>SMK TI Bali Global Jimbaran</strong><i></i></div>
+<header>
+ <a class="brand" href="index.html"><img src="assets/logo-original.png" alt="SMK TI Bali Global Jimbaran"></a>
+ <nav id="links">
+  <a href="index.html#profil">Profil</a><a id="program-link" href="index.html#jurusan" aria-expanded="false" aria-controls="program-list">Jurusan</a>
+  <a href="kalender.html">Kalender Akademik</a><a href="pengumuman.html">Pengumuman</a>
+  <a href="https://smktibg-jimbaran.sch.id/tenaga-pendidik-dan-kependidikan-smk-ti-bali-global-jimbaran/">Tenaga Pendidik dan Kependidikan</a>
+  <a href="https://smktibg-jimbaran.sch.id/PPDB-Online/">SPMB Online</a>
+  <a class="mobile" href="index.html">Keluar</a>
+ </nav>
+ <div class="controls">
+  <button id="theme" aria-label="Mode gelap">
+   <span aria-hidden="true" class="knob">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+     <g class="sun"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+     <path class="moon" d="M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2"/>
+    </svg>
+   </span>
+  </button>
+  <a class="btn desktop" href="index.html">Keluar</a>
+  <button class="mobile" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button>
+ </div>
+</header>
+<main>
+ <section id="awal">
+  <small>PORTAL SISWA · DATA CONTOH</small>
+  <h1>Selamat pagi, Adi.</h1>
+  <p>X PPLG · Rabu · Siapkan kegiatan belajarmu hari ini.</p>
+ </section>
+ <nav class="desktop row"><a href="#awal">Ringkasan</a><a href="#tugas">Tugas</a><a href="#absensi">Absensi</a><a href="#izin">Izin keluar</a><a href="#akun">Kartu &amp; reward</a><a href="#kalender">Kalender</a></nav>
+ <section id="sistem">
+  <h2>Sistem Stibajra</h2>
+  <div class="services">
+   <a href="https://elearning.stibajra.my.id/login/index.php">E-Learning Stibajra</a>
+   <a href="https://smktibg-jimbaran.sch.id/?elementor_library=cooming-soon">SIAKAD <small>Segera hadir</small></a>
+   <a href="https://smktibg-jimbaran.sch.id/web-kelulusan/login.php">Pengumuman Kelulusan</a>
+   <a href="https://smktibg-jimbaran.sch.id/spmb">Tes SPMB</a>
+  </div>
+ </section>
+ <div class="grid">
+  <a class="card" href="#tugas"><h3>3 tugas belum selesai</h3>1 mendekati deadline · 2 menunggu pengerjaan</a>
+  <button class="card" id="absensi" data-info="Sesi absensi belum dibuka oleh guru. Demo ini tidak mencatat kehadiran."><h3>Absensi hari ini</h3>Belum tercatat · sesi guru aktif diperlukan</button>
+  <a class="card" href="#akun"><h3>120 poin prestasi</h3>Riwayat poin dan katalog reward</a>
+ </div>
+ <div class="columns">
+  <section id="tugas">
+   <h2>Tugas yang perlu kamu kerjakan</h2>
+   <div class="filters"><button>Belum Selesai</button><button>Deadline dekat</button><button>Sudah Dinilai</button></div>
+   <button class="card" data-tags="Deadline dekat" data-info="Rancang halaman beranda responsif. Kumpulkan tautan proyek besok sebelum pukul 15.00 WITA."><h3>Proyek antarmuka website</h3>Pemrograman Web · Guru contoh · Besok, 15.00<br>Status belum selesai · Lihat detail tugas</button>
+   <button class="card" data-tags="" data-info="Kerjakan latihan fungsi nomor 1–5 beserta langkah penyelesaian."><h3>Latihan matematika</h3>Matematika · Guru contoh · 3 hari lagi<br>Status belum selesai · Lihat detail tugas</button>
+   <button class="card" hidden data-tags="Sudah Dinilai" data-info="Nilai contoh 90/100. Struktur tabel sudah tepat."><h3>Normalisasi data</h3>Basis Data · Guru contoh · Nilai 90</button>
+   <details data-tags=""><summary>1 tugas lainnya</summary><article><h3>Laporan praktikum</h3>Basis Data · Guru contoh · 5 hari lagi<br>Susun laporan hasil praktikum SQL.</article></details>
+  </section>
+  <article id="izin">
+   <h3>Izin keluar sekolah</h3>
+   <p>Alasan · Tujuan · Estimasi jam kembali<br>1 Guru Piket → 2 Kesiswaan → Surat digital<br>QR baru tersedia setelah persetujuan akhir.</p>
+   <button class="btn" id="apply">Ajukan izin</button>
+   <strong id="status" aria-live="polite">Status contoh — menunggu Kesiswaan</strong>
+   <button class="btn" data-info="Simulasi saja. Setelah izin disetujui dan keberangkatan tercatat, sistem sekolah akan meminta lokasi satu kali saat kamu kembali.">Sudah Kembali</button>
+   <p class="note">GPS diambil satu kali setelah tombol ditekan.<br>Di luar area / akurasi rendah → verifikasi petugas.</p>
+  </article>
+  <article id="akun">
+   <h3>Kartu pelajar digital</h3>
+   <p>Adi Pratama · X PPLG · NIS ••••0421<br>120 poin · <button data-info="Contoh reward sekolah berupa voucher kantin, merchandise, atau prioritas akses lab.">Tukar reward</button> · <button data-info="+120 poin prestasi kelas. Belum ada penukaran.">Riwayat transaksi</button></p>
+   <button class="btn" data-info="QR hanya tersedia sesudah verifikasi akun di server sekolah. Demo ini tidak menerbitkan QR.">Tampilkan QR kartu</button>
+   <p class="note">QR kartu dan QR izin memiliki fungsi dan token berbeda.</p>
+  </article>
+  <section class="card" id="kalender"><h3>Agenda sekolah</h3><a href="kalender.html">Kalender Akademik &rarr;</a><a href="pengumuman.html">Pengumuman &rarr;</a></section>
+ </div>
+</main>
+<nav class="mobile bottom"><a href="#awal">Beranda</a><a href="#tugas">Tugas</a><a href="#absensi">Absensi</a><a href="#izin">Izin</a><a href="#akun">Akun</a></nav>
+<dialog aria-labelledby="modalTitle">
+ <form method="dialog">
+  <h3 id="modalTitle"></h3><p id="message"></p>
+  <fieldset hidden disabled>
+   <label>Alasan<input required maxlength="120"></label>
+   <label>Tujuan<input required maxlength="80"></label>
+   <label>Perkiraan kembali (WITA)<input type="time" required></label>
+  </fieldset>
+  <div class="row"><button class="btn" value="send">Simulasikan</button><button value="close" formnovalidate>Tutup</button></div>
+ </form>
+</dialog>
+</body>
+</html>
