@@ -715,3 +715,69 @@ if (mapFrame && window.ResizeObserver) {
     }, 400);
   }).observe(mapFrame);
 }
+
+const profileRibbon = document.querySelector('.profile-ribbon');
+if (profileRibbon) profileRibbon.append(profileRibbon.firstElementChild.cloneNode(true));
+if (profileRibbon && window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  // ScrollTrigger needs instant scroll restoration while measuring deep links.
+  const root = document.documentElement;
+  const scrollBehavior = root.style.scrollBehavior;
+  ScrollTrigger.addEventListener('refreshInit', () => { root.style.scrollBehavior = 'auto'; });
+  ScrollTrigger.addEventListener('refresh', () => { root.style.scrollBehavior = scrollBehavior; });
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    document.querySelectorAll('.school-story > :not(.history)').forEach(tile => {
+      gsap.from(tile, {
+        opacity:0, y:16, duration:.6, ease:'power2.out',
+        scrollTrigger:{trigger:tile, start:'top 94%', once:true}
+      });
+    });
+    const events = document.querySelector('.history ol');
+    if (!events) return;
+
+    // One playhead keeps the milestones in order even during a fast swipe.
+    const items = Array.from(events.children);
+    const story = gsap.timeline({paused: true});
+    const stops = [0];
+    gsap.set(events, {'--progress': 0});
+    items.forEach((item, i) => {
+      const start = story.duration();
+      const year = item.querySelector('time');
+      const duration = year ? 1.5 : 1;
+      story.from(item, {opacity: 0, duration: .7, ease: 'power1.out'}, start)
+        .from(item.children, {y: 8, duration: .75, ease: 'power2.out'}, start)
+        .to(events, {
+          '--progress': () => items[i+1]
+            ? (items[i+1].offsetTop - items[0].offsetTop) / (events.offsetHeight - 28)
+            : 1,
+          duration, ease: 'power1.inOut'
+        }, start);
+      if (year) {
+        const target = Number(year.dateTime);
+        story.fromTo(year.firstElementChild, {textContent: target - 16}, {
+          textContent: target, snap: {textContent: 1}, duration, ease: 'power1.out'
+        }, start);
+      }
+      stops.push(story.duration());
+    });
+
+    let playback;
+    function moveTo(stage) {
+      playback?.kill();
+      const distance = stops[stage] - story.time();
+      if (Math.abs(distance) < .01) return story.time(stops[stage]);
+      playback = story.tweenTo(stops[stage], {
+        duration: Math.abs(distance) / (distance < 0 ? 1.8 : 1),
+        ease: 'none'
+      });
+    }
+    items.forEach((item, i) => {
+      ScrollTrigger.create({
+        trigger: item, start: 'top 74%',
+        onEnter: () => moveTo(i + 1),
+        onLeaveBack: () => moveTo(i)
+      });
+    });
+    return () => playback?.kill();
+  });
+}

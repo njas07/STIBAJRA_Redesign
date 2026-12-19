@@ -83,8 +83,5 @@ Lalu buka folder di VS Code dan jalankan `index.html` dengan **Live Server** aga
 > Formulir izin tidak dikirim atau disimpan. Tidak ada pengambilan GPS, penerbitan QR, transaksi poin, absensi, atau validasi server. Hanya preferensi tema yang disimpan secara lokal.
 > Tambahkan backend dengan autentikasi dan otorisasi per pengguna sebelum memproses data siswa.
 
-## Lisensi & Kredit
-
-- Font **Poppins** dilisensikan di bawah SIL OFL (lihat `assets/OFL.txt`)
-- **GSAP 3.13.0**: [gsap.com/standard-license](https://gsap.com/standard-license/)
+## di buat oleh
 - Desain dan pengembangan oleh **Jason Kevin Penicho**

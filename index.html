@@ -6,12 +6,13 @@
 <title>STIBAJRA • SMK TI Bali Global Jimbaran</title>
 <link rel="icon" href="assets/logo-original.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('stibajra-theme')||'light'}catch{}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=history-3">
 <script defer src="assets/gsap.min.js"></script>
+<script defer src="assets/ScrollTrigger.min.js"></script>
 <script defer src="assets/SplitText.min.js"></script>
 <script defer src="assets/ScrambleTextPlugin.min.js"></script>
 <script defer src="assets/motion.js"></script>
-<script defer src="script.js"></script>
+<script defer src="script.js?v=history-3"></script>
 </head>
 <body class="home">
 <div id="intro" hidden aria-hidden="true">
@@ -75,37 +76,52 @@
   <div class="courses">
    <a class="course" href="https://smktibg-jimbaran.sch.id/kompetensi-keahlian/jurusan-pplg/">
     <h3>PPLG</h3><p>Pengembangan Perangkat Lunak dan Gim</p>
-    <svg viewBox="0 0 200 132" aria-hidden="true" fill="url(#metal0)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
-     <defs><linearGradient id="metal0" x2=".35" y2="1"><stop stop-color="var(--ink)" stop-opacity=".22"/><stop offset=".52" stop-color="var(--navy)" stop-opacity=".6"/><stop offset="1" stop-color="var(--navy)"/></linearGradient></defs>
-     <rect x="32" y="18" width="136" height="91" rx="9"/><path d="M32 37H168M44 28h4m6 0h4m6 0h4"/><path class="detail" d="m82 56-19 15 19 15m36-30 19 15-19 15M106 49 94 93"/>
+    <svg viewBox="0 0 190 150" aria-hidden="true" fill="url(#glass0)" stroke="url(#rim0)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+     <defs>
+      <linearGradient id="glass0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".46"/><stop offset="1" stop-color="currentColor" stop-opacity=".08"/></linearGradient>
+      <linearGradient id="rim0" x2=".9" y2="1"><stop stop-color="#F5EBD7"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+     </defs>
+     <rect x="13" y="13" width="145" height="106" rx="16"/><g stroke="none" fill="currentColor"><circle cx="29" cy="27" r="4"/><circle cx="43" cy="27" r="4" fill="#F5EBD7"/><circle cx="57" cy="27" r="4" fill="#A9B0C6"/></g><path class="detail" d="M64 63 45 81 64 99M107 63 126 81 107 99"/><path class="detail tint" d="M93 56 78 106"/><rect x="114" y="96" width="62" height="40" rx="19" fill="#151b31" stroke="currentColor"/><path d="M130 116h15m-7.5-7.5v15" stroke="#F5EBD7"/><circle cx="157" cy="111" r="3" fill="currentColor" stroke="none"/><circle cx="165" cy="120" r="3" fill="#F5EBD7" stroke="none"/>
     </svg>
    </a>
    <a class="course" href="https://smktibg-jimbaran.sch.id/jurusan-tjkt/">
     <h3>TJKT</h3><p>Teknik Jaringan Komputer dan Telekomunikasi</p>
-    <svg viewBox="0 0 200 132" aria-hidden="true" fill="url(#metal1)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
-     <defs><linearGradient id="metal1" x2=".35" y2="1"><stop stop-color="var(--ink)" stop-opacity=".22"/><stop offset=".52" stop-color="var(--navy)" stop-opacity=".6"/><stop offset="1" stop-color="var(--navy)"/></linearGradient></defs>
-     <path d="M100 38v23M45 96V66h110v30M100 66v30"/><rect x="81" y="16" width="38" height="25" rx="5"/><path class="detail" d="M92 28h16"/><rect x="26" y="84" width="38" height="25" rx="5"/><path class="detail" d="M37 96h16"/><rect x="81" y="84" width="38" height="25" rx="5"/><path class="detail" d="M92 96h16"/><rect x="136" y="84" width="38" height="25" rx="5"/><path class="detail" d="M147 96h16"/>
+    <svg viewBox="0 0 190 150" aria-hidden="true" fill="url(#glass1)" stroke="url(#rim1)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+     <defs>
+      <linearGradient id="glass1" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".46"/><stop offset="1" stop-color="currentColor" stop-opacity=".08"/></linearGradient>
+      <linearGradient id="rim1" x2=".9" y2="1"><stop stop-color="#F5EBD7"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+     </defs>
+     <path d="M95 50V88M36 88V73H154V88" fill="none"/><circle cx="95" cy="33" r="20"/><path d="M85 31q10-10 20 0M89 37q6-6 12 0" fill="none" stroke="#F5EBD7"/><circle cx="95" cy="43" r="2" fill="currentColor" stroke="none"/><g transform="translate(10 87)"><rect width="52" height="40" rx="10"/><path d="M10 15H32M10 27H23" stroke="#F5EBD7"/><circle cx="41" cy="21" r="4" stroke="none" fill="currentColor"/></g><g transform="translate(69 87)"><rect width="52" height="40" rx="10"/><path d="M10 15H32M10 27H23" stroke="#F5EBD7"/><circle cx="41" cy="21" r="4" stroke="none" fill="currentColor"/></g><g transform="translate(128 87)"><rect width="52" height="40" rx="10"/><path d="M10 15H32M10 27H23" stroke="#F5EBD7"/><circle cx="41" cy="21" r="4" stroke="none" fill="currentColor"/></g>
     </svg>
    </a>
    <a class="course" href="https://smktibg-jimbaran.sch.id/jurusan-dkv/">
     <h3>DKV</h3><p>Desain Komunikasi Visual</p>
-    <svg viewBox="0 0 200 132" aria-hidden="true" fill="url(#metal2)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
-     <defs><linearGradient id="metal2" x2=".35" y2="1"><stop stop-color="var(--ink)" stop-opacity=".22"/><stop offset=".52" stop-color="var(--navy)" stop-opacity=".6"/><stop offset="1" stop-color="var(--navy)"/></linearGradient></defs>
-     <path fill="none" d="M21 89Q100-48 179 89M22 20H178"/><path d="M95 15h10v10H95zM16 84h10v10H16zM174 84h10v10h-10z"/><path d="M100 32 69 78l15 23h32l15-23Z"/><path class="detail" d="M100 32v34M84 108h32"/><circle cx="100" cy="73" r="7"/>
+    <svg viewBox="0 0 190 150" aria-hidden="true" fill="url(#glass2)" stroke="url(#rim2)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+     <defs>
+      <linearGradient id="glass2" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".46"/><stop offset="1" stop-color="currentColor" stop-opacity=".08"/></linearGradient>
+      <linearGradient id="rim2" x2=".9" y2="1"><stop stop-color="#F5EBD7"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+     </defs>
+     <rect x="12" y="38" width="132" height="92" rx="15"/><rect x="44" y="50" width="88" height="68" rx="8" fill="#281e36" stroke-width="1.4"/><g stroke="none" fill="currentColor"><circle cx="28" cy="22" r="7"/><circle cx="47" cy="22" r="7" fill="#A78BFA"/><circle cx="66" cy="22" r="7" fill="#F5EBD7"/><circle cx="29" cy="94" r="4"/></g><path d="M29 61v1m0 14v1" stroke-width="7"/><path class="detail tint" d="M54 104Q74 44 99 83T124 68"/><path d="M125 68 135 49 164 15Q173 8 175 18L143 56Z" fill="#F5EBD7" stroke="#F5EBD7"/><path d="M154 29l9 8" stroke="currentColor" stroke-width="9"/>
     </svg>
    </a>
    <a class="course" href="https://smktibg-jimbaran.sch.id/jurusan-akl/">
     <h3>AKL</h3><p>Akuntansi dan Keuangan Lembaga</p>
-    <svg viewBox="0 0 200 132" aria-hidden="true" fill="url(#metal3)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
-     <defs><linearGradient id="metal3" x2=".35" y2="1"><stop stop-color="var(--ink)" stop-opacity=".22"/><stop offset=".52" stop-color="var(--navy)" stop-opacity=".6"/><stop offset="1" stop-color="var(--navy)"/></linearGradient></defs>
-     <g transform="translate(62 10) rotate(-9 40 55)"><rect width="76" height="111" rx="10"/><rect x="9" y="10" width="58" height="22" rx="4"/><rect x="10" y="42" width="14" height="10" rx="2"/><rect x="30" y="42" width="14" height="10" rx="2"/><rect x="50" y="42" width="14" height="10" rx="2"/><rect x="10" y="58" width="14" height="10" rx="2"/><rect x="30" y="58" width="14" height="10" rx="2"/><rect x="50" y="58" width="14" height="10" rx="2"/><rect x="10" y="74" width="14" height="10" rx="2"/><rect x="30" y="74" width="14" height="10" rx="2"/><rect x="50" y="74" width="14" height="10" rx="2"/><rect x="10" y="90" width="14" height="10" rx="2"/><rect x="30" y="90" width="14" height="10" rx="2"/><rect x="50" y="90" width="14" height="10" rx="2"/><path class="detail" d="M41 21h16"/></g>
+    <svg viewBox="0 0 190 150" aria-hidden="true" fill="url(#glass3)" stroke="url(#rim3)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+     <defs>
+      <linearGradient id="glass3" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".46"/><stop offset="1" stop-color="currentColor" stop-opacity=".08"/></linearGradient>
+      <linearGradient id="rim3" x2=".9" y2="1"><stop stop-color="#F5EBD7"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+     </defs>
+     <rect x="23" y="10" width="98" height="128" rx="16"/><rect x="34" y="22" width="76" height="33" rx="8" fill="#302925" stroke="#F5EBD7" stroke-width="1.6"/><path class="detail tint" d="M46 48v-5m12 5V37m12 11V31"/><path stroke="#F5EBD7" d="M86 34h15m-15 8h8"/><rect x="36" y="68" width="20" height="15" rx="4" stroke-width="1.6" fill="#f5ebd72a"/><rect x="60" y="68" width="20" height="15" rx="4" stroke-width="1.6" fill="#f5ebd72a"/><rect x="84" y="68" width="20" height="15" rx="4" stroke-width="1.6" fill="#f5ebd72a"/><rect x="36" y="89" width="20" height="15" rx="4" stroke-width="1.6" fill="#f5ebd72a"/><rect x="60" y="89" width="20" height="15" rx="4" stroke-width="1.6" fill="#f5ebd72a"/><rect x="84" y="89" width="20" height="15" rx="4" stroke-width="1.6" fill="#f5ebd72a"/><rect x="36" y="110" width="20" height="15" rx="4" stroke-width="1.6" fill="#f5ebd72a"/><rect x="60" y="110" width="20" height="15" rx="4" stroke-width="1.6" fill="#f5ebd72a"/><rect x="84" y="110" width="20" height="15" rx="4" stroke-width="1.6" fill="currentColor"/><ellipse cx="150" cy="127" rx="19" ry="7" fill="#1A2038" stroke="currentColor" stroke-width="2"/><ellipse cx="150" cy="116" rx="19" ry="7" fill="#1A2038" stroke="currentColor" stroke-width="2"/><ellipse cx="150" cy="105" rx="19" ry="7" fill="#1A2038" stroke="currentColor" stroke-width="2"/>
     </svg>
    </a>
    <a class="course" href="https://smktibg-jimbaran.sch.id/jurusan-bisnis-digital/">
     <h3>BD</h3><p>Bisnis Digital</p>
-    <svg viewBox="0 0 200 132" aria-hidden="true" fill="url(#metal4)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
-     <defs><linearGradient id="metal4" x2=".35" y2="1"><stop stop-color="var(--ink)" stop-opacity=".22"/><stop offset=".52" stop-color="var(--navy)" stop-opacity=".6"/><stop offset="1" stop-color="var(--navy)"/></linearGradient></defs>
-     <path d="M52 44h96l7 58q1 10-10 10H55q-11 0-10-10Z"/><path fill="none" d="M79 53V35a21 21 0 0 1 42 0v18"/><path class="detail" d="m73 91 20-17 13 9 22-21m-14 0h14v14"/>
+    <svg viewBox="0 0 190 150" aria-hidden="true" fill="url(#glass4)" stroke="url(#rim4)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+     <defs>
+      <linearGradient id="glass4" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".46"/><stop offset="1" stop-color="currentColor" stop-opacity=".08"/></linearGradient>
+      <linearGradient id="rim4" x2=".9" y2="1"><stop stop-color="#F5EBD7"/><stop offset="1" stop-color="currentColor"/></linearGradient>
+     </defs>
+     <path d="M65 54V41a30 30 0 0 1 60 0v13" fill="none"/><path d="M32 52H158L167 135H23Z"/><path class="detail" d="M54 115 83 88 100 102 134 68m-16 0h16v16"/><g fill="currentColor" stroke="none"><circle cx="83" cy="88" r="5"/><circle cx="100" cy="102" r="5"/><path d="M165 17l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z"/></g>
     </svg>
    </a>
   </div>
@@ -114,13 +130,29 @@
   <h2>Mengenal STIBAJRA</h2>
   <p>Sejak 2015, SMK TI Bali Global Jimbaran membuka kesempatan bagi siswa di Badung untuk belajar teknologi dan bisnis.</p>
   <div class="school-story">
-   <img src="assets/siswa4.webp" loading="lazy" alt="Siswa SMK TI Bali Global Jimbaran di depan gedung sekolah">
-   <div>
-    <details open><summary>Sejarah sekolah</summary><p>SMK TI Bali Global pertama berdiri di Denpasar pada 2006. Pada 2015, sekolah di Jimbaran dibuka untuk memenuhi kebutuhan pendidikan komputer dan informatika di Badung.</p></details>
-    <details><summary>Sambutan kepala sekolah</summary><p>Sambutan akan dimuat setelah mendapat persetujuan sekolah.</p></details>
-    <details><summary>Visi dan misi</summary><p>Dokumen visi dan misi sedang menunggu verifikasi sekolah.</p></details>
-    <details><summary>Akreditasi</summary><p>Status akreditasi terbaru akan ditampilkan setelah diverifikasi.</p></details>
+   <figure>
+    <img src="assets/siswa4.webp" loading="lazy" alt="Siswa berfoto bersama di depan gedung sekolah">
+    <figcaption>Keluarga besar SMK TI Bali Global Jimbaran</figcaption>
+   </figure>
+   <div class="history">
+    <h3>Sejarah sekolah</h3>
+    <ol>
+     <li><time datetime="2006" aria-label="2006"><span aria-hidden="true">2006</span></time><strong>Denpasar</strong><p>SMK TI Bali Global pertama kali berdiri di Denpasar.</p></li>
+     <li><strong>Latar belakang</strong><p>Saat itu, pilihan sekolah kejuruan di bidang komputer dan informatika masih terbatas di Badung.</p></li>
+     <li><time datetime="2015" aria-label="2015"><span aria-hidden="true">2015</span></time><strong>Jimbaran</strong><p>SMK TI Bali Global Jimbaran mulai beroperasi di Kuta Selatan, Badung.</p></li>
+    </ol>
    </div>
+   <div class="profile-info">
+    <h3>Visi dan misi</h3>
+    <p>Sekolah sedang memverifikasi dokumen visi dan misi.</p>
+   </div>
+   <div class="profile-info">
+    <h3>Akreditasi</h3>
+    <p>Status akreditasi terbaru akan diumumkan setelah verifikasi.</p>
+   </div>
+  </div>
+  <div class="profile-ribbon" aria-hidden="true">
+   <div class="ribbon-set"><span>PPLG</span><span>TJKT</span><span>DKV</span><span>AKL</span><span>BD</span></div>
   </div>
  </section>
  <section id="fasilitas">

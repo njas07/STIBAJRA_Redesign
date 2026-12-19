@@ -39,7 +39,7 @@ a:hover,button:hover,summary:hover {text-decoration:underline;text-underline-off
 .btn:hover {filter:brightness(1.06);text-decoration:none}
 header,.brand,.controls,nav,.row,.filters {display:flex;align-items:center;gap:16px}
 .brand img {width:62px;height:64px;object-fit:contain}
-[data-theme=dark] :is(.brand,#intro) img {background:white;border-radius:12px}
+[data-theme=dark] :is(.brand,#intro,.footer-brand) img {background:transparent;filter:brightness(0) invert(1)}
 .controls {gap:16px}
 #theme {
  position:relative;width:96px;height:44px;flex:none;border-radius:32px;
@@ -344,11 +344,7 @@ html:has(body.home) {--header-height:68px;scroll-padding-top:var(--header-height
  background:var(--navy);position:relative;isolation:isolate;
  display:grid;gap:0
 }
-.explore::before {
- content:"";position:absolute;inset:0 0 auto;z-index:-1;height:clamp(210px,21vw,330px);
- background:url(assets/contours.svg) center top/100% 100% no-repeat;opacity:.56;
- mask-image:linear-gradient(90deg,black,transparent 42% 58%,black);
-}
+
 [data-theme=dark] .home {--surface:var(--navy);--ink:var(--ivory);--muted:#b9c0d4}
 
 
@@ -362,39 +358,82 @@ html:has(body.home) {--header-height:68px;scroll-padding-top:var(--header-height
 .home .explore section>h2 {font-size:clamp(2rem,4vw,4rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;text-align:center;text-wrap:balance}
 .explore section>p {max-width:60ch;text-align:center;text-wrap:pretty;line-height:1.6;font-size:clamp(1rem,1.25vw,1.125rem);color:var(--muted)}
 .courses,.school-story,.spaces {display:grid;gap:clamp(16px,1.5vw,24px);margin-top:clamp(16px,2vw,32px)}
+#jurusan {background:#0B0F1E;--ink:#F5EBD7;--muted:#A9B0C6;color:var(--ink)}
+#jurusan .courses {gap:clamp(12px,1.45vw,20px)}
 .courses {grid-template-columns:repeat(5,minmax(0,1fr))}
+.course:nth-child(1),.profile-ribbon span:nth-child(1) {--tone:#4C8DFF}
+.course:nth-child(2),.profile-ribbon span:nth-child(2) {--tone:#2DD4BF}
+.course:nth-child(3),.profile-ribbon span:nth-child(3) {--tone:#F06BC1}
+.course:nth-child(4),.profile-ribbon span:nth-child(4) {--tone:#F5B94A}
+.course:nth-child(5),.profile-ribbon span:nth-child(5) {--tone:#FF8A5B}
 .course {
  display:flex;flex-direction:column;align-items:center;text-align:center;
- background:var(--card);
- border:1px solid var(--line);min-width:0;overflow-wrap:anywhere;
- border-radius:20px;padding:24px 16px;
+ min-width:0;padding:28px 12px 24px;
+ border:1px solid rgb(255 255 255 / 8%);border-radius:24px;
+ background:radial-gradient(ellipse 78% 45% at 50% 96%, color-mix(in srgb,var(--tone) 17%,transparent),transparent),#1A2038;
+ color:var(--ink);overflow-wrap:anywhere
 }
-.course h3 {font-size:1.6rem;font-weight:600;letter-spacing:-.035em}
-.course p {font-size:.9375rem;line-height:1.55;text-wrap:balance;margin:8px 0 16px;color:var(--muted)}
-.course svg {color:var(--muted);width:94%;max-width:185px;aspect-ratio:200/132;margin-top:auto}
-.course .detail {stroke:var(--ivory);stroke-width:3.5;stroke-linecap:round;fill:none}
-.course:is(:hover,:focus-visible,:active) {text-decoration:none;border-color:var(--gold)}
-.course:focus-visible {outline:3px solid var(--gold);outline-offset:4px}
-.course:active {background:color-mix(in srgb,var(--ivory) 13%,var(--navy))}
-.course:is(:hover,:focus-visible) h3 {color:var(--gold)}
-.school-story {grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
-.school-story img,.spaces img {display:block;width:100%;object-fit:cover;aspect-ratio:16/10;border-radius:16px}
-.school-story details {border-bottom:1px solid var(--line)}
-.school-story summary {display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;font-size:1.05rem;color:var(--ink);font-weight:500;list-style:none}
-.school-story summary::-webkit-details-marker {display:none}
-.school-story summary::after {content:"+";font:24px Arial;color:#ddd}
-.school-story details[open] summary::after {transform:rotate(45deg)}
-.school-story details p {line-height:1.75;padding:0 18px 18px 0}
+.course h3 {font-size:1.6rem;font-weight:700;letter-spacing:-.025em}
+.course h3::after {content:"";display:block;background:var(--tone);width:26px;height:3px;border-radius:2px;margin:8px auto 0}
+.course p {font-size:clamp(.875rem,1.12vw,1rem);line-height:1.45;text-wrap:balance;margin:12px 0 8px;color:var(--muted)}
+.course svg {color:var(--tone);width:90%;max-width:174px;aspect-ratio:190/150;margin-top:4px}
+.course .detail {stroke:var(--ink);stroke-width:5;fill:none}
+.course .tint {stroke:currentColor}
+.course:is(:hover,:focus-visible,:active) {text-decoration:none;border-color:color-mix(in srgb,var(--tone) 55%,transparent)}
+#jurusan .course:focus-visible {outline:2px solid var(--tone);outline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .course:hover {translate:0 -6px}
+}
+#profil {background:#0b0f1e;--ink:#f5ebd7;--muted:#b9c0d4;color:var(--ink)}
+.school-story {width:100%;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.school-story>* {grid-column:span 6;background:#1a2038;border:1px solid #ffffff16;border-radius:22px;padding:clamp(20px,2.5vw,36px)}
+.school-story figure {grid-column:span 7;position:relative;overflow:hidden;padding:0;min-height:clamp(360px,34vw,480px)}
+.school-story img {position:absolute;width:100%;height:100%;object-fit:cover}
+.school-story figcaption {position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#060a16ed);padding:72px 5% 4%;font-size:clamp(.9rem,1.5vw,1.25rem);font-weight:600;text-wrap:balance}
+.school-story h3 {font-weight:600;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink)}
+.school-story p {color:var(--muted);line-height:1.6;margin-top:6px}
+.school-story .history {grid-column:span 5;display:grid;align-content:center;gap:24px}
+.history h3 {font-size:clamp(1.5rem,2.2vw,2rem)}
+.history ol {position:relative;list-style:none;padding:0}
+.history ol::before,.history ol::after {
+ content:"";position:absolute;left:7px;top:18px;bottom:10px;width:2px;border-radius:2px;background:#ffffff20
+}
+.history ol::after {background:linear-gradient(var(--gold),var(--ink));transform-origin:top;transform:scaleY(var(--progress,1))}
+.history li:nth-child(2) p {color:var(--ink)}
+.school-story .history {background:radial-gradient(ellipse at left center,#f5ebd70e,transparent 72%),linear-gradient(155deg,#1e253e,#14192d)}
+.history li {position:relative;z-index:1;padding-left:32px}
+.history li:not(:last-child) {padding-bottom:24px}
+.history li:first-child {padding-bottom:32px}
+.history li::after {content:"";position:absolute;left:0;top:10px;width:12px;height:12px;border:2px solid var(--gold);border-radius:50%;background:#1a2038;box-sizing:content-box}
+.history li:nth-child(2)::after {left:4px;top:14px;width:4px;height:4px;background:var(--gold)}
+.history time {display:block;font-size:clamp(2rem,3vw,2.625rem);font-weight:700;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.03em;margin-bottom:6px}
+.history strong {display:block;color:var(--gold);font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase}
+.history li:nth-child(2) strong {padding-top:8px}
+.profile-info h3 {font-size:clamp(1.25rem,1.7vw,1.5rem);line-height:1.25;letter-spacing:-.025em}
+.profile-info p {margin-top:8px;line-height:1.65;text-wrap:pretty}
+.profile-ribbon {width:100%;margin-top:16px;padding-block:24px;border-block:1px solid #ffffff17;display:flex;overflow:hidden}
+.ribbon-set {display:flex;flex:none;min-width:100%;justify-content:space-around}
+.ribbon-set span {color:var(--tone);font-size:clamp(1rem,4vw,3rem);font-weight:800}
+.ribbon-set + .ribbon-set {display:none}
+@media(prefers-reduced-motion:no-preference){
+ .profile-ribbon {mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent)}
+ .ribbon-set + .ribbon-set {display:flex}
+ .ribbon-set {animation:profile-loop 36s linear infinite}
+ .ribbon-set span {padding-inline:clamp(24px,5vw,64px);font-size:clamp(2rem,4vw,3rem);color:transparent;-webkit-text-stroke:1.5px var(--tone)}
+ @keyframes profile-loop {to {transform:translateX(-100%)}}
+}
+@media(max-width:960px){
+ #profil .school-story>* {grid-column:1/-1}
+ .school-story figure {min-height:0;aspect-ratio:16/10}
+}
+.spaces img {display:block;width:100%;object-fit:cover;aspect-ratio:16/10;border-radius:16px}
 .spaces {grid-template-columns:repeat(2,minmax(0,1fr))}
 .spaces figure {position:relative;overflow:hidden;border-radius:16px}
 .spaces img {aspect-ratio:16/9;filter:saturate(.65)}
 .spaces figcaption {position:absolute;inset:auto 0 0;padding:60px 24px 20px;background:linear-gradient(transparent,#030407ee);font-size:1.2rem;font-weight:500}
 @media(prefers-reduced-motion:no-preference){
- .school-story summary::after {transition:transform .3s ease}
- .course {transition:border-color .25s}
- .course h3 {transition:color .25s}
- .school-story details[open] p {animation:story-in .28s ease-out}
- @keyframes story-in {from {opacity:0;transform:translateY(-5px)}}
+ .course {transition:border-color .25s,translate .35s cubic-bezier(.2,.8,.2,1)}
+
 }
 @media(max-width:1040px){
  .courses {grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -402,13 +441,13 @@ html:has(body.home) {--header-height:68px;scroll-padding-top:var(--header-height
  .course:nth-child(4) {grid-column:2/span 2}
 }
 @media(max-width:740px){
- .school-story,.spaces,.courses {grid-template-columns:1fr}
- .course,.course:nth-child(4) {grid-column:auto;display:grid;grid-template-columns:1fr 30%;text-align:left;padding:16px;column-gap:10px}
- .course svg {grid-area:1/2/3/3;margin:auto}
+ .spaces,.courses {grid-template-columns:1fr}
+ .course,.course:nth-child(4) {grid-column:auto;display:grid;min-height:0;background-position:center;background:radial-gradient(ellipse 36% 80% at 82% 62%,color-mix(in srgb,var(--tone) 16%,transparent),transparent),#1A2038;grid-template-columns:1fr 32%;text-align:left;padding:16px;column-gap:10px}
+ .course svg {grid-area:1/2/3/3;margin:auto;max-width:120px}
+ .course h3::after {margin:6px 0}
  .course h3 {font-size:1.18rem;align-self:end}
  .course p {margin:4px 0 0;align-self:start;text-wrap:pretty}
- .explore::before {height:105px}
- .school-story summary {font-size:1rem}
+
  .spaces figcaption {font-size:1rem;padding:44px 16px 14px}
 }
 
@@ -465,7 +504,6 @@ html:has(body.home) {--header-height:68px;scroll-padding-top:var(--header-height
 @media(min-width:881px){
  .school-footer:is(.home footer,.bulletin footer) {padding-bottom:108px}
 }
-[data-theme=dark] .contact img {background:var(--ivory);border-radius:12px}
 .contact h2 {font-size:clamp(1.32rem,1.9vw,1.68rem);line-height:1.28;letter-spacing:-.035em;text-wrap:balance}
 .contact address {font:400 .96rem/1.75 Poppins,sans-serif;margin-top:12px;opacity:.8}
 .contact a {display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:44px;font-weight:500}
@@ -600,17 +638,8 @@ html:has(body.home) {--header-height:68px;scroll-padding-top:var(--header-height
 .help-chat:focus-visible .help-copy {opacity:1;transform:none}
 .home .explore :focus-visible,.home .hero :focus-visible {outline:2px solid var(--gold);outline-offset:4px}
 .home .playbar button {min-width:44px;min-height:44px}
-.home #jurusan>h2 {max-width:32ch;font-size:clamp(1.625rem,3vw,3rem)}
-.school-story summary {cursor:pointer;font-weight:600}
-.school-story details p {color:var(--muted);padding:0 16px 16px 0}
+.home #jurusan>h2 {max-width:32ch;font-weight:800;font-size:clamp(1.625rem,3.5vw,3.25rem)}
 @media(prefers-reduced-motion:no-preference){
- @supports selector(details::details-content) and (interpolate-size:allow-keywords) {
-  .school-story details::details-content {
-   interpolate-size:allow-keywords;overflow:hidden;block-size:0;opacity:0;
-   transition:block-size .32s cubic-bezier(.2,.8,.2,1),opacity .24s,content-visibility .32s allow-discrete
-  }
-  .school-story details[open]::details-content {block-size:auto;opacity:1}
- }
  .home :is(.actions a,.directions) {transition:transform .24s cubic-bezier(.2,.8,.2,1)}
  .home :is(.actions a,.directions):hover {transform:scale(1.02)}
  .home :is(.actions a,.directions):active {transform:scale(.98)}
