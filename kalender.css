@@ -1,0 +1,85 @@
+body.calendar {--bg:var(--ivory);--ink:var(--navy);--line:#dce0e6}
+[data-theme=dark] body.calendar {--bg:var(--navy);--line:#30394d;--paper:#111a30}
+#planner {
+ width:min(1120px,100% - 32px);margin:auto;padding:clamp(32px,5vw,72px) 0 96px;
+ gap:24px;font-family:system-ui,sans-serif;font-size:1rem;font-variant-numeric:tabular-nums
+}
+.cal-top,.month-nav,.event-meta,.cal-tools {display:flex;gap:8px;align-items:center}
+.cal-top {justify-content:space-between;flex-wrap:wrap;gap:16px}
+.cal-top h1 {font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.04em}
+#planner button,#event-box button {min-height:44px;text-align:center;border-radius:10px;font-weight:500;text-decoration:none}
+#planner .btn,#event-box .btn {border:none;padding:12px 20px;font-weight:600}
+.cal-layout {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border:1px solid var(--line);border-radius:24px;background:var(--paper,var(--surface))}
+.month,.schedule {padding:clamp(20px,3vw,40px);min-width:0}
+.schedule {border-left:1px solid var(--line)}
+#planner h2,#event-box h2 {font-size:clamp(1.2rem,2vw,1.55rem);letter-spacing:-.025em}
+.month-nav h2 {margin-right:auto}
+.month-nav button {min-width:44px;font-size:26px}
+#today {font-size:.875rem;padding:0 12px;border:1px solid var(--line)}
+.week,#dates {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.week {margin:24px 0 8px;font-size:.84rem;color:var(--muted);font-weight:600}
+#dates button {position:relative;height:clamp(48px,4.4vw,64px);isolation:isolate}
+#dates button::before {content:"";position:absolute;width:44px;height:44px;inset:0;margin:auto;z-index:-1;border-radius:50%}
+#dates .outside {color:var(--muted);font-weight:400}
+#dates [aria-current]::before {border:1px solid currentColor}
+#dates [aria-pressed=true] {color:var(--navy);font-weight:700}
+#dates [aria-pressed=true]::before {background:var(--gold)}
+#dates span {position:absolute;top:calc(50% + 12px);left:0;right:0;display:flex;gap:3px;justify-content:center}
+#planner i {display:inline-block;width:9px;height:9px;background:var(--mark);border-radius:50%;box-shadow:0 0 0 1px #80808080;flex:none}
+#dates span i {width:5px;height:5px}
+#categories,.pair {display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#categories {grid-template-columns:1fr 1.2fr 1.6fr;background:var(--bg);padding:4px;border-radius:14px;gap:0;font-size:.9rem;border:1px solid var(--line)}
+#categories {position:relative;isolation:isolate;border-radius:24px}
+#categories .lens {top:4px;height:44px;background-color:color-mix(in srgb,var(--paper,var(--surface)) 70%,transparent)}
+#categories [aria-pressed=true] {font-weight:600}
+.cal-top h1 {min-width:min(100%,9.5em)}
+.cal-top h1.writing::after {content:"";display:inline-block;width:2px;height:.85em;margin-right:-2px;background:var(--gold);animation:caret .7s steps(2) infinite}
+@media(prefers-reduced-motion:no-preference){
+ #categories .lens {transition:transform .42s cubic-bezier(.2,.85,.25,1.08),width .36s ease}
+}
+#holiday-info {margin-bottom:-16px}
+#chosen {margin:28px 0 12px}
+#agenda > div {border-top:1px solid var(--line);padding:16px 0;display:grid;gap:6px;overflow-wrap:anywhere}
+.event-meta,.cal-note,#agenda p {color:var(--muted);font-size:.92rem;line-height:1.6;white-space:pre-line}
+#agenda h3 {font:600 1.16rem/1.35 system-ui}
+.cal-tools button {min-width:54px;font-size:.92rem}
+#planner button:focus-visible,#event-box :focus-visible {outline:2px solid currentColor;outline-offset:2px}
+@media(hover:hover){
+ .month-nav button:hover,.cal-tools button:hover,#dates [aria-pressed=false]:hover::before,#cancel-edit:hover {background:var(--line)}
+}
+#event-box {width:min(94vw,480px);background:var(--paper,var(--surface));color:var(--ink);padding:24px;border:1px solid var(--line);border-radius:20px;max-height:92dvh;overscroll-behavior:contain;font:1rem/1.45 system-ui}
+#event-box::backdrop {background:#060c1cac}
+#event-box label {display:grid;gap:6px;font-size:.9rem;min-width:0}
+#event-box :is(input,textarea,select) {font:1rem system-ui;background:var(--bg);color:inherit;width:100%;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:10px}
+#event-box .event-place {grid-template-columns:1fr 70px}
+#event-box [role=alert]:empty {display:none}
+body:has(#event-box[open]) {overflow:hidden}
+@media(max-width:850px){
+ .cal-layout {grid-template-columns:100%}
+ .schedule {border:0;border-top:1px solid var(--line)}
+ .month {padding:16px 4px}
+ .month-nav {margin:0 8px;gap:0}
+ .schedule {padding:20px 14px}
+ #categories {font-size:.83rem}
+ #today {padding:0 8px}
+ #event-box {margin:auto auto 0;width:100%;border-radius:20px 20px 0 0;padding:20px 16px max(20px,env(safe-area-inset-bottom))}
+}
+@media(max-width:480px){
+ #planner {width:calc(100% - 20px);gap:16px}
+ .cal-top,.cal-note {margin-inline:8px}
+ .cal-top .btn {width:100%}
+ .month-nav h2 {font-size:1rem!important}
+ .month-nav {flex-wrap:wrap}
+ .pair {gap:12px}
+}
+#event-box .pair:has(#type-label[hidden]) {grid-template-columns:1fr}
+#event-box label {grid-template-columns:minmax(0,1fr)}
+
+#bali-key {display:flex;gap:8px 16px;flex-wrap:wrap;border-top:1px solid var(--line);padding:16px 8px 8px;margin-top:16px;color:var(--muted);font-size:.83rem}
+#bali-key span {display:flex;align-items:center;gap:7px}
+#categories {touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#categories.tracking .lens {transition:none}
+#categories.tracking button {cursor:grabbing}
+#categories button {font-weight:600}
+.cal-top h1 {font-size:clamp(1.65rem,7.8vw,3.25rem)}
+@media(min-width:600px){.cal-top h1 {font-size:clamp(2rem,4vw,3.25rem)}}

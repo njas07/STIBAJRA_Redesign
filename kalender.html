@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kalender Akademik | SMK TI Bali Global Jimbaran</title>
+<title>Kalender | SMK TI Bali Global Jimbaran</title>
 <link rel="icon" href="assets/logo-original.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('stibajra-theme')||'light'}catch{}</script>
 <link rel="stylesheet" href="style.css">
 <script defer src="assets/gsap.min.js"></script>
 <script defer src="script.js"></script>
+<link rel="stylesheet" href="kalender.css">
+<script defer src="libur.js"></script>
+<script defer src="bali.js"></script>
+<script defer src="kalender.js"></script>
 </head>
-<body class="bulletin">
+<body class="home calendar">
 <header>
  <a class="brand" href="index.html"><img src="assets/logo-original.png" width="512" height="512" alt="SMK TI Bali Global Jimbaran"></a>
  <nav id="links">
@@ -33,20 +37,57 @@
   <button class="mobile" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button>
  </div>
 </header>
-<main>
- <section>
-  <a class="back" href="index.html">&larr; Beranda</a>
-  <h1>Kalender Akademik</h1>
-  <p>Agenda sekolah dan hari suci di Bali. Tanggal kegiatan menunggu jadwal resmi sekolah.</p>
-  <div class="filters"><button>Semua</button><button>Sekolah</button><button>Kalender Bali</button></div>
-  <div class="entries">
-   <article data-tags="Sekolah"><small>Sekolah</small><h2>Penilaian dan rapor</h2><p>Penilaian tengah semester (PTS), penilaian akhir semester (PAS), dan pembagian rapor.</p></article>
-   <article data-tags="Sekolah"><small>Sekolah</small><h2>Praktik kerja lapangan (PKL)</h2><p>Jadwal keberangkatan dan kepulangan siswa akan diumumkan oleh sekolah.</p></article>
-   <article data-tags="Kalender Bali"><small>Kalender Bali</small><h2>Purnama, Tilem, dan Kajeng Kliwon</h2><p>Jadwal persembahyangan dan kegiatan di sekolah.</p></article>
-   <article data-tags="Kalender Bali"><small>Kalender Bali</small><h2>Galungan, Kuningan, dan Nyepi</h2><p>Periksa halaman <a href="pengumuman.html">Pengumuman</a> untuk informasi libur sekolah.</p></article>
+<main id="planner">
+ <div class="cal-top">
+  <h1>Kalender</h1>
+  <button class="btn" id="add-event">+ Tambah pengingat</button>
+ </div>
+ <div class="cal-layout">
+  <div class="month">
+   <div class="month-nav">
+    <h2 id="period" aria-live="polite"></h2>
+    <button id="today">Hari ini</button>
+    <button id="prev" aria-label="Bulan sebelumnya">&#8249;</button>
+    <button id="next" aria-label="Bulan berikutnya">&#8250;</button>
+   </div>
+   <div class="week" aria-hidden="true"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
+   <div id="dates" aria-labelledby="period" role="group"></div>
+   <div id="bali-key" aria-label="Warna hari suci Bali"></div>
   </div>
- </section>
+  <div class="schedule">
+   <div id="categories" role="group" aria-label="Filter agenda">
+    <button data-kind="all" aria-pressed="true">Semua</button>
+    <button data-kind="academic" aria-pressed="false">Akademik</button>
+    <button data-kind="bali" aria-pressed="false">Kalender Bali</button>
+   </div>
+   <h2 id="chosen" aria-live="polite"></h2>
+   <div id="agenda"></div>
+  </div>
+ </div>
+ <p class="cal-note" id="holiday-info"></p>
+ <p class="cal-note" id="notice"></p>
+ <noscript>Aktifkan JavaScript untuk melihat kalender.</noscript>
 </main>
+<template id="editor">
+ <dialog id="event-box" aria-labelledby="edit-heading">
+  <form>
+   <h2 id="edit-heading"></h2>
+   <label>Judul<input name="title" required maxlength="100" pattern=".*\S.*" autofocus></label>
+   <div class="pair">
+    <label>Tanggal<input type="date" name="date" required min="1000-01-01" max="9999-12-31"></label>
+    <label id="type-label">Kalender<select name="kind"><option value="academic">Akademik</option><option value="bali">Bali</option></select></label>
+   </div>
+   <div class="pair">
+    <label>Mulai (WITA)<input type="time" name="start" required></label>
+    <label>Selesai (opsional)<input type="time" name="end"></label>
+   </div>
+   <div class="pair event-place"><label>Lokasi<input name="place" maxlength="120"></label><label>Warna<input name="color" type="color"></label></div>
+   <label>Catatan<textarea name="notes" rows="3" maxlength="600"></textarea></label>
+   <p role="alert"></p>
+   <div class="pair"><button type="button" id="cancel-edit">Batal</button><button class="btn">Simpan</button></div>
+  </form>
+ </dialog>
+</template>
 <footer class="school-footer">
  <div class="contact">
   <div class="footer-brand"><img src="assets/logo-original.png" width="84" height="84" alt="" loading="lazy">
