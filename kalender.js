@@ -139,15 +139,7 @@
   const tabs = [...categories.querySelectorAll('button')];
   const heading = document.querySelector('.cal-top h1');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const glass = node('span','','lens');
-  glass.setAttribute('aria-hidden','true');
-  categories.append(glass);
-  const activeTab = () => tabs.find(tab => tab.dataset.kind === category);
-  function slideTo(tab) {
-    glass.style.width = tab.offsetWidth + 'px';
-    glass.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
-  }
-  new ResizeObserver(() => slideTo(activeTab())).observe(categories);
+  const alignFilter = setupGlassFilter(categories, tab => filter(tab.dataset.kind));
   let typingTimer;
   function updateHeading() {
     if (admin) return;
@@ -166,66 +158,13 @@
     }
     type();
   }
-  let drag, skipClick = false;
-  function at(x) {
-    return tabs.find(tab => x <= tab.offsetLeft + tab.offsetWidth) || tabs.at(-1);
-  }
-  function localX(event) {
-    return event.clientX - categories.getBoundingClientRect().left - categories.clientLeft;
-  }
-  categories.onpointerdown = event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    const tab = event.target.closest('button');
-    if (!tab) return;
-    skipClick = false;
-    drag = {id:event.pointerId, start:event.clientX, moving:false};
-    tab.setPointerCapture(event.pointerId);
-    slideTo(tab);
-  };
-  categories.onpointermove = event => {
-    if (drag?.id !== event.pointerId) return;
-    if (!drag.moving && Math.abs(event.clientX-drag.start)<5) return;
-    drag.moving = true;
-    const x = localX(event);
-    // Interpolate between tab centres so the glass never jumps at a boundary.
-    const center = tab => tab.offsetLeft + tab.offsetWidth / 2;
-    let width = tabs[0].offsetWidth;
-    for (let i = 1; i < tabs.length; i++) {
-      const a = tabs[i-1], b = tabs[i];
-      const ratio = Math.max(0,Math.min(1,(x-center(a))/(center(b)-center(a))));
-      width += (b.offsetWidth-a.offsetWidth)*ratio;
-    }
-    const left = Math.max(4, Math.min(x-width/2,categories.clientWidth-width-4));
-    categories.classList.add('tracking');
-    glass.style.width = width+'px';
-    glass.style.transform = 'translateX('+left+'px)';
-  };
-  function release(event) {
-    if (drag?.id !== event.pointerId) return;
-    const moved = drag.moving;
-    skipClick = moved;
-    drag = null;
-    categories.classList.remove('tracking');
-    if (event.type === 'pointerup' && moved) {
-      const target = at(localX(event));
-      target.focus({preventScroll:true});
-      filter(target.dataset.kind);
-    } else if (event.type !== 'pointerup') slideTo(activeTab());
-  }
-  for (const name of ['pointerup','pointercancel','lostpointercapture']) categories.addEventListener(name,release);
-  for (const tab of tabs) {
-    tab.onpointerenter = e => { if (!drag && e.pointerType === 'mouse') slideTo(tab); };
-    tab.onfocus = () => { if (!drag) slideTo(tab); };
-  }
-  categories.onpointerleave = categories.onfocusout = () => { if (!drag) slideTo(activeTab()); };
-  slideTo(activeTab());
   function filter(kind) {
     if (category !== kind) {
       category = kind;
       updateHeading();
     }
-    slideTo(activeTab());
     for (const b of tabs) b.setAttribute('aria-pressed',b.dataset.kind === kind);
+    alignFilter();
     render();
   }
   function move(delta) {
@@ -284,7 +223,7 @@
   get('prev').onclick = () => move(-1);
   get('next').onclick = () => move(1);
   get('today').onclick = () => choose(today);
-  for (const button of tabs) button.onclick = event => { if (!event.detail || !skipClick) filter(button.dataset.kind); };
+
   window.addEventListener('storage',e => {
     if (!e.key || e.key === schoolKey || e.key === personalKey) load();
   });

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login | SMK TI Bali Global Jimbaran</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('stibajra-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="login.css">
+<script defer src="login.js"></script>
+</head>
+<body>
+<a class="close" href="index.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Kembali</a>
+<button id="theme" aria-label="Mode gelap">
+   <span aria-hidden="true" class="knob">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+     <g class="sun"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+     <path class="moon" d="M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2"/>
+    </svg>
+   </span>
+  </button>
+<main class="auth" id="auth" inert>
+ <div class="card" id="card" data-mode="login">
+  <div class="welcome"></div><div class="slot" id="slot"><img src="assets/login-color.png" alt="SMK TI Bali Global Jimbaran"></div>
+  <div class="welcome-text" id="welcomeText">Selamat<br>datang</div>
+  <form class="form login">
+   <h2>Masuk</h2>
+   <small>Portal demo · Gunakan sandi contoh</small>
+   <div class="entry">
+    <label for="account">Akun demo</label>
+    <select class="field" id="account"><option value="demo-01">Adi Pratama · X PPLG</option><option value="demo-02">Siswa Demo 2 · XI DKV</option></select>
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+   </div>
+   <div class="entry">
+    <label for="login-password">Sandi</label>
+    <input class="field" id="login-password" type="password" placeholder="Sandi contoh" autocomplete="off" required>
+    <button class="reveal" type="button" aria-controls="login-password" aria-label="Tampilkan sandi"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
+   </div>
+   <button class="btn">Masuk</button>
+   <div class="switch">Belum punya akun?<button type="button" data-switch="register">Daftar</button></div>
+  </form>
+  <form class="form register" inert>
+   <h2>Daftar</h2>
+   <small>Simulasi saja. Gunakan data contoh.</small>
+   <div class="entry">
+    <label for="student-name">Nama siswa</label>
+    <input class="field" id="student-name" placeholder="Nama siswa" required>
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>
+   </div>
+   <div class="entry">
+    <label for="nisn">NISN</label>
+    <input class="field" id="nisn" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{10}" placeholder="10 digit NISN" title="Masukkan 10 digit NISN" required>
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16q3-5 6 0m3-6h5m-5 4h4"/></svg>
+   </div>
+   <div class="entry">
+    <label for="email">Email</label>
+    <input class="field" id="email" type="email" placeholder="Email contoh" required>
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+   </div>
+   <div class="entry">
+    <label for="register-password">Sandi</label>
+    <input class="field" id="register-password" type="password" placeholder="Sandi contoh" autocomplete="new-password" required>
+    <button class="reveal" type="button" aria-controls="register-password" aria-label="Tampilkan sandi"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
+   </div>
+   <button class="btn">Coba daftar</button>
+   <div class="switch">Sudah punya akun?<button type="button" data-switch="login">Masuk</button></div>
+  </form>
+ </div>
+</main>
+<div class="loader" id="loader"></div>
+<div class="brand" id="brand">
+  <div class="logo">
+    <svg viewBox="0 0 453 441" aria-hidden="true"><path pathLength="1" style="--i:0" d="M228,54 L226,57 L226,62 L222,75 L216,88 L206,103 L183,130 L175,143 L170,159 L170,176 L174,189 L175,170 L184,148 L197,131 L225,103 L234,88 L235,70Z"/><path pathLength="1" style="--i:1" d="M247,91 L236,109 L202,141 L191,157 L186,169 L183,184 L183,192 L186,206 L193,213 L210,222 L220,224 L233,224 L246,221 L256,216 L271,203 L281,185 L283,176 L282,153 L276,138 L265,122 L252,133 L234,145 L223,155 L216,164 L211,174 L208,185 L208,196 L223,201 L235,200 L249,193 L256,185 L260,175 L261,164 L258,155 L245,163 L234,176 L244,172 L250,173 L246,182 L239,188 L234,190 L224,191 L219,188 L220,182 L225,170 L234,159 L261,140 L263,140 L270,154 L272,170 L269,185 L262,197 L249,208 L235,212 L224,212 L208,208 L201,204 L197,199 L197,182 L199,173 L208,156 L224,139 L248,121 L253,115 L254,106Z"/><path pathLength="1" style="--i:2" d="M135,213 L135,227 L138,229 L161,234 L178,235 L201,239 L215,243 L226,250 L228,250 L231,247 L239,243 L262,237 L285,235 L316,229 L319,225 L319,213 L311,218 L298,222 L265,225 L246,229 L226,239 L223,236 L207,229 L195,226 L151,221Z"/><path pathLength="1" style="--i:3" d="M337,225 L336,224 L329,231 L312,238 L289,242 L272,243 L246,248 L236,252 L227,260 L217,252 L207,248 L188,244 L151,240 L134,236 L121,229 L118,225 L117,225 L117,245 L122,251 L135,257 L150,260 L170,261 L200,265 L211,268 L219,272 L227,279 L234,272 L246,267 L267,263 L303,260 L319,257 L327,254 L333,250 L336,246 L336,227Z"/><path pathLength="1" style="--i:4" d="M160,271 L162,280 L163,281 L168,280 L172,285 L172,287 L168,290 L171,295 L175,299 L180,296 L185,301 L183,304 L183,307 L191,312 L196,308 L202,312 L200,316 L210,320 L212,319 L214,315 L219,315 L221,317 L221,321 L223,322 L231,322 L232,317 L234,315 L239,315 L242,320 L248,319 L253,316 L251,312 L253,310 L258,308 L261,312 L263,312 L271,306 L268,301 L273,296 L277,299 L281,297 L285,291 L281,287 L285,280 L290,282 L294,273 L294,271 L285,269 L280,280 L274,289 L264,299 L255,305 L239,311 L220,312 L211,310 L196,304 L188,298 L177,286 L169,269 L164,269Z"/><path pathLength="1" style="--i:5" d="M178,270 L188,280 L186,272 L183,270Z"/><path pathLength="1" style="--i:6" d="M276,270 L268,271 L265,280 L269,278Z"/><path pathLength="1" style="--i:7" d="M190,272 L195,284 L209,289 L206,274 L191,271Z"/><path pathLength="1" style="--i:8" d="M263,271 L248,274 L246,278 L244,289 L259,284Z"/><path pathLength="1" style="--i:9" d="M278,274 L270,282 L263,286 L258,294 L249,303 L264,294 L273,284Z"/><path pathLength="1" style="--i:10" d="M176,275 L182,286 L192,296 L204,303 L196,295 L193,289Z"/><path pathLength="1" style="--i:11" d="M211,276 L212,285 L214,290 L233,291 L240,289 L242,276 L236,279 L228,287 L225,287 L217,279Z"/><path pathLength="1" style="--i:12" d="M198,290 L204,298 L212,304 L216,305 L210,293Z"/><path pathLength="1" style="--i:13" d="M255,290 L243,293 L237,305 L247,300 L253,294Z"/><path pathLength="1" style="--i:14" d="M215,294 L220,304 L224,307 L231,306 L234,303 L238,294 L236,295Z"/><path pathLength="1" style="--i:15" d="M113,333 L113,353 L118,353 L117,352 L117,333Z"/><path pathLength="1" style="--i:16" d="M127,333 L121,341 L120,345 L124,351 L131,353 L123,342 L123,340 L128,334Z"/><path pathLength="1" style="--i:17" d="M141,333 L141,335 L144,333 L148,334 L148,353 L153,353 L152,352 L152,334 L157,333 L159,335 L159,333Z"/><path pathLength="1" style="--i:18" d="M164,333 L164,353 L168,353 L168,333Z"/><path pathLength="1" style="--i:19" d="M183,333 L184,337 L183,353 L193,353 L198,351 L199,346 L195,342 L197,340 L197,336 L191,333Z"/><path pathLength="1" style="--i:20" d="M226,333 L225,334 L226,335 L225,353 L238,353 L239,350 L235,353 L230,352 L230,333Z"/><path pathLength="1" style="--i:21" d="M245,333 L244,334 L244,353 L248,353 L248,334Z"/><path pathLength="1" style="--i:22" d="M263,337 L261,344 L263,349 L266,352 L276,353 L282,350 L282,344 L277,344 L278,350 L275,353 L269,352 L266,347 L266,339 L271,333 L276,333 L280,337 L280,334 L269,333Z"/><path pathLength="1" style="--i:23" d="M288,333 L288,353 L300,353 L302,350 L297,353 L294,353 L292,351 L292,333Z"/><path pathLength="1" style="--i:24" d="M308,335 L305,339 L305,347 L309,352 L320,353 L326,349 L327,339 L324,335 L319,333 L312,333Z"/><path pathLength="1" style="--i:25" d="M314,333 L318,333 L322,337 L323,340 L322,349 L318,353 L312,352 L309,346 L309,339Z"/><path pathLength="1" style="--i:26" d="M332,333 L332,353 L342,353 L347,351 L348,346 L344,342 L346,340 L346,336 L344,334 L339,333 L342,336 L341,343 L343,345 L343,349 L341,352 L338,353 L336,350 L337,333Z"/><path pathLength="1" style="--i:27" d="M360,333 L351,353 L353,352 L353,349 L357,347 L355,346 L358,340 L361,344 L361,347 L364,353 L369,353Z"/><path pathLength="1" style="--i:28" d="M374,333 L375,336 L374,353 L387,353 L388,350 L383,353 L379,352 L379,334Z"/><path pathLength="1" style="--i:29" d="M68,333 L65,339 L68,343 L76,348 L76,351 L74,353 L69,353 L65,348 L65,352 L75,353 L78,351 L79,345 L76,342 L71,340 L68,336 L70,333 L75,333 L77,335 L77,333Z"/><path pathLength="1" style="--i:30" d="M189,334 L193,336 L193,340 L191,342 L194,345 L194,350 L190,353 L188,352 L188,335Z"/><path pathLength="1" style="--i:31" d="M211,334 L202,353 L204,353 L204,350 L207,347 L212,347 L215,353 L220,353Z"/><path pathLength="1" style="--i:32" d="M86,334 L83,353 L85,353 L84,351 L86,343 L88,344 L93,352 L95,351 L100,343 L102,346 L102,353 L107,353 L104,334 L95,347Z"/><path pathLength="1" style="--i:33" d="M209,340 L212,345 L211,347 L206,346Z"/><path pathLength="1" style="--i:34" d="M168,367 L166,367 L166,384 L164,386 L159,386 L157,383 L157,380 L155,380 L155,384 L157,387 L162,388 L168,385Z"/><path pathLength="1" style="--i:35" d="M174,367 L174,386 L176,387 L177,367Z"/><path pathLength="1" style="--i:36" d="M183,367 L183,387 L185,387 L185,372 L186,371 L191,383 L194,382 L196,374 L198,371 L199,372 L199,387 L201,387 L201,367 L197,367 L194,378 L192,380 L187,367Z"/><path pathLength="1" style="--i:37" d="M208,367 L208,387 L214,388 L219,387 L221,384 L221,380 L219,377 L221,373 L220,368Z"/><path pathLength="1" style="--i:38" d="M231,367 L225,387 L227,387 L228,384 L232,382 L237,383 L238,386 L240,387 L235,367Z"/><path pathLength="1" style="--i:39" d="M245,367 L245,387 L247,387 L248,383 L247,381 L249,379 L252,379 L256,387 L258,387 L255,380 L258,377 L258,369 L256,367Z"/><path pathLength="1" style="--i:40" d="M268,367 L263,387 L265,387 L265,385 L268,382 L270,383 L272,382 L275,384 L276,387 L278,387 L273,368Z"/><path pathLength="1" style="--i:41" d="M283,367 L283,387 L285,387 L285,374 L286,373 L294,387 L297,386 L297,367 L295,367 L295,380 L294,381 L292,380 L286,368Z"/><path pathLength="1" style="--i:42" d="M210,369 L216,368 L218,370 L218,375 L211,376Z"/><path pathLength="1" style="--i:43" d="M247,370 L249,368 L255,369 L256,376 L253,378 L249,378Z"/><path pathLength="1" style="--i:44" d="M233,370 L235,373 L236,380 L230,381 L229,379 L231,372Z"/><path pathLength="1" style="--i:45" d="M270,370 L272,371 L274,379 L273,381 L267,380Z"/><path pathLength="1" style="--i:46" d="M210,379 L217,378 L219,381 L219,384 L217,386 L211,386 L209,384Z"/></svg>
+    <img class="img-color" alt="" src="assets/login-color.png">
+    <img class="img-white" alt="" src="assets/login-white.png">
+  </div>
+  <div class="title"><h1>SMK TI Bali Global Jimbaran</h1></div>
+  <div class="rule"></div>
+</div>
+
+</body></html>

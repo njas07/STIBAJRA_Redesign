@@ -1,17 +1,17 @@
-body.calendar {--bg:var(--ivory);--ink:var(--navy);--line:#dce0e6}
-[data-theme=dark] body.calendar {--bg:var(--navy);--line:#30394d;--paper:#111a30}
 #planner {
- width:min(1120px,100% - 32px);margin:auto;padding:clamp(32px,5vw,72px) 0 96px;
+ width:min(1120px,100% - 32px);margin:auto;padding:clamp(32px,5vw,72px) 0 clamp(32px,4vw,56px);
  gap:24px;font-family:system-ui,sans-serif;font-size:1rem;font-variant-numeric:tabular-nums
 }
 .cal-top,.month-nav,.event-meta,.cal-tools {display:flex;gap:8px;align-items:center}
 .cal-top {justify-content:space-between;flex-wrap:wrap;gap:16px}
-.cal-top h1 {font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.04em}
+.cal-top h1 {font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.035em;font-weight:600}
 #planner button,#event-box button {min-height:44px;text-align:center;border-radius:10px;font-weight:500;text-decoration:none}
 #planner .btn,#event-box .btn {border:none;padding:12px 20px;font-weight:600}
-.cal-layout {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border:1px solid var(--line);border-radius:24px;background:var(--paper,var(--surface))}
+.cal-layout {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
 .month,.schedule {padding:clamp(20px,3vw,40px);min-width:0}
-.schedule {border-left:1px solid var(--line)}
+.schedule {background:var(--secondary);border-left:1px solid var(--line)}
+#planner .month-nav button {border-radius:999px}
+#planner .cal-top .btn {border-radius:999px;min-height:48px;padding-inline:24px}
 #planner h2,#event-box h2 {font-size:clamp(1.2rem,2vw,1.55rem);letter-spacing:-.025em}
 .month-nav h2 {margin-right:auto}
 .month-nav button {min-width:44px;font-size:26px}
@@ -28,18 +28,18 @@ body.calendar {--bg:var(--ivory);--ink:var(--navy);--line:#dce0e6}
 #planner i {display:inline-block;width:9px;height:9px;background:var(--mark);border-radius:50%;box-shadow:0 0 0 1px #80808080;flex:none}
 #dates span i {width:5px;height:5px}
 #categories,.pair {display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
-#categories {grid-template-columns:1fr 1.2fr 1.6fr;background:var(--bg);padding:4px;border-radius:14px;gap:0;font-size:.9rem;border:1px solid var(--line)}
+#categories {grid-template-columns:1fr 1.2fr 1.6fr;background:var(--control);padding:4px;border-radius:14px;gap:0;font-size:.9rem;border:1px solid var(--line)}
 #categories {position:relative;isolation:isolate;border-radius:24px}
-#categories .lens {top:4px;height:44px;background-color:color-mix(in srgb,var(--paper,var(--surface)) 70%,transparent)}
+#categories .lens {top:4px;height:44px;background-color:var(--paper)}
 #categories [aria-pressed=true] {font-weight:600}
 .cal-top h1 {min-width:min(100%,9.5em)}
 .cal-top h1.writing::after {content:"";display:inline-block;width:2px;height:.85em;margin-right:-2px;background:var(--gold);animation:caret .7s steps(2) infinite}
 @media(prefers-reduced-motion:no-preference){
- #categories .lens {transition:transform .42s cubic-bezier(.2,.85,.25,1.08),width .36s ease}
+ #categories .lens {transition:transform .34s cubic-bezier(.22,.85,.3,1),width .34s cubic-bezier(.22,.85,.3,1)}
 }
 #holiday-info {margin-bottom:-16px}
 #chosen {margin:28px 0 12px}
-#agenda > div {border-top:1px solid var(--line);padding:16px 0;display:grid;gap:6px;overflow-wrap:anywhere}
+#agenda > div {border-top:1px solid var(--line);padding:20px 0;display:grid;gap:8px;overflow-wrap:anywhere}
 .event-meta,.cal-note,#agenda p {color:var(--muted);font-size:.92rem;line-height:1.6;white-space:pre-line}
 #agenda h3 {font:600 1.16rem/1.35 system-ui}
 .cal-tools button {min-width:54px;font-size:.92rem}
@@ -66,6 +66,7 @@ body:has(#event-box[open]) {overflow:hidden}
 }
 @media(max-width:480px){
  #planner {width:calc(100% - 20px);gap:16px}
+ #holiday-info {margin-bottom:-8px}
  .cal-top,.cal-note {margin-inline:8px}
  .cal-top .btn {width:100%}
  .month-nav h2 {font-size:1rem!important}
@@ -83,3 +84,8 @@ body:has(#event-box[open]) {overflow:hidden}
 #categories button {font-weight:600}
 .cal-top h1 {font-size:clamp(1.65rem,7.8vw,3.25rem)}
 @media(min-width:600px){.cal-top h1 {font-size:clamp(2rem,4vw,3.25rem)}}
+
+#categories { -webkit-tap-highlight-color:transparent }
+#categories button {border-radius:999px}
+#categories button:focus:not(:focus-visible) {outline:none}
+body #categories button:focus-visible {outline:2px solid currentColor;outline-offset:-3px}

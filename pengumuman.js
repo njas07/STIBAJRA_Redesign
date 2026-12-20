@@ -75,9 +75,9 @@
       if (item) open(item);
     };
     get('cancel-login').onclick = () => login.close();
-    for (const link of document.querySelectorAll('header a[href="dashboard.html"]')) {
+    for (const link of document.querySelectorAll('header a[href^="login.html"]')) {
       link.addEventListener('click',event => {
-        if (!student) { event.preventDefault(); signIn(); }
+        if (student) { event.preventDefault(); location.href = 'dashboard.html'; }
       });
     }
   } else accountButton.hidden = true;
@@ -133,7 +133,7 @@
     accountButton.hidden = admin || !student;
     if (student) accountButton.textContent = student.name+' · Keluar';
     if (!admin) {
-      for (const link of document.querySelectorAll('header a[href="dashboard.html"]')) {
+      for (const link of document.querySelectorAll('header a[href^="login.html"]')) {
         link.lastChild.textContent = student ? 'Portal' : 'Login';
         link.title = student ? 'Buka portal siswa' : 'Login siswa';
       }
@@ -344,80 +344,10 @@
   });
   topic.hidden = true;
   picker.hidden = false;
-  if (!admin) enableReadFilter(get('read-filter'));
-  function enableReadFilter(categories) {
-    const tabs = [...categories.querySelectorAll('button')];
-    const glass = el('span','','lens');
-    glass.setAttribute('aria-hidden','true');
-    categories.append(glass);
-    const activeTab = () => tabs.find(tab => tab.dataset.view === view);
-    function slideTo(tab) {
-      glass.style.width = tab.offsetWidth + 'px';
-      glass.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
-    }
-    new ResizeObserver(() => slideTo(activeTab())).observe(categories);
-    let drag, skipClick = false;
-    function at(x) {
-      return tabs.find(tab => x <= tab.offsetLeft + tab.offsetWidth) || tabs.at(-1);
-    }
-    function localX(event) {
-      return event.clientX - categories.getBoundingClientRect().left - categories.clientLeft;
-    }
-    categories.onpointerdown = event => {
-      if (!event.isPrimary || event.button !== 0) return;
-      const tab = event.target.closest('button');
-      if (!tab) return;
-      skipClick = false;
-      drag = {id:event.pointerId, start:event.clientX, moving:false};
-      tab.setPointerCapture(event.pointerId);
-      slideTo(tab);
-    };
-    categories.onpointermove = event => {
-      if (drag?.id !== event.pointerId) return;
-      if (!drag.moving && Math.abs(event.clientX-drag.start)<5) return;
-      drag.moving = true;
-      const x = localX(event);
-      // Interpolate between tab centres so the glass never jumps at a boundary.
-      const center = tab => tab.offsetLeft + tab.offsetWidth / 2;
-      let width = tabs[0].offsetWidth;
-      for (let i = 1; i < tabs.length; i++) {
-        const a = tabs[i-1], b = tabs[i];
-        const ratio = Math.max(0,Math.min(1,(x-center(a))/(center(b)-center(a))));
-        width += (b.offsetWidth-a.offsetWidth)*ratio;
-      }
-      const left = Math.max(4, Math.min(x-width/2,categories.clientWidth-width-4));
-      categories.classList.add('tracking');
-      glass.style.width = width+'px';
-      glass.style.transform = 'translateX('+left+'px)';
-    };
-    function release(event) {
-      if (drag?.id !== event.pointerId) return;
-      const moved = drag.moving;
-      skipClick = moved;
-      drag = null;
-      categories.classList.remove('tracking');
-      if (event.type === 'pointerup' && moved) {
-        const target = at(localX(event));
-        target.focus({preventScroll:true});
-        select(target);
-      } else if (event.type !== 'pointerup') slideTo(activeTab());
-    }
-    for (const name of ['pointerup','pointercancel','lostpointercapture']) categories.addEventListener(name,release);
-    for (const tab of tabs) {
-      tab.onpointerenter = e => { if (!drag && e.pointerType === 'mouse') slideTo(tab); };
-      tab.onfocus = () => { if (!drag) slideTo(tab); };
-    }
-    categories.onpointerleave = categories.onfocusout = () => { if (!drag) slideTo(activeTab()); };
-    slideTo(activeTab());
-    function select(tab) {
-      view = tab.dataset.view;
-      slideTo(tab);
-      render();
-    }
-    for (const tab of tabs) tab.onclick = event => {
-      if (!event.detail || !skipClick) select(tab);
-    };
-  }
+  if (!admin) setupGlassFilter(get('read-filter'), tab => {
+    view = tab.dataset.view;
+    render();
+  });
   window.addEventListener('storage',event => {
     if (!event.key || event.key === store || event.key.startsWith('stibajra.news-log.')) refresh();
   });
