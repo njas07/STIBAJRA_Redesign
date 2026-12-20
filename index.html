@@ -6,13 +6,13 @@
 <title>STIBAJRA • SMK TI Bali Global Jimbaran</title>
 <link rel="icon" href="assets/logo-original.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('stibajra-theme')||'light'}catch{}</script>
-<link rel="stylesheet" href="style.css?v=history-3">
+<link rel="stylesheet" href="style.css?v=hero-5">
 <script defer src="assets/gsap.min.js"></script>
 <script defer src="assets/ScrollTrigger.min.js"></script>
 <script defer src="assets/SplitText.min.js"></script>
 <script defer src="assets/ScrambleTextPlugin.min.js"></script>
 <script defer src="assets/motion.js"></script>
-<script defer src="script.js?v=history-3"></script>
+<script defer src="script.js?v=hero-5"></script>
 </head>
 <body class="home">
 <div id="intro" hidden aria-hidden="true">
@@ -60,14 +60,6 @@
    <h1>SMK TI Bali Global<br><em>Jimbaran</em></h1>
    <p>Kenali lima jurusan di SMK TI Bali Global Jimbaran, dari pengembangan gim hingga bisnis digital.</p>
    <div class="actions"><a href="#jurusan">Jelajahi jurusan <span aria-hidden="true">&#8599;</span></a><a href="#ppdb">Pendaftaran siswa</a></div>
-  </div>
-  <div class="playbar">
-   <button id="pause" aria-label="Jeda tayangan">&#8545;</button>
-   <button id="replay" aria-label="Putar ulang video pembuka" title="Putar ulang video pembuka">&#8635;</button>
-   <span id="scene">Pembuka</span>
-   <div class="rail"><i></i></div>
-   <button id="prev" aria-label="Foto sebelumnya">&#8592;</button>
-   <button id="next" aria-label="Foto berikutnya">&#8594;</button>
   </div>
  </section>
  <div class="explore">
@@ -158,10 +150,13 @@
  <section id="fasilitas">
   <h2>Ruang untuk belajar dan berkarya</h2>
   <p>Siswa dapat menggunakan ruang kelas, laboratorium, dan perpustakaan sekolah.</p>
-  <div class="spaces">
-   <figure><img loading="lazy" src="assets/kelas.webp" alt="Deretan meja belajar di ruang kelas"><figcaption>Ruang kelas</figcaption></figure>
-   <figure><img loading="lazy" src="assets/cafe.webp" alt="Area duduk dan meja di kafe sekolah"><figcaption>After Class Cafe</figcaption></figure>
+  <div class="spaces" role="region" aria-label="Foto fasilitas" tabindex="0">
+   <div class="spaces-track">
+    <figure><img loading="lazy" src="assets/kelas.webp" alt="Deretan meja belajar di ruang kelas"><figcaption>Ruang kelas</figcaption></figure>
+    <figure><img loading="lazy" src="assets/cafe.webp" alt="Area duduk dan meja di kafe sekolah"><figcaption>After Class Cafe</figcaption></figure>
+   </div>
   </div>
+  <div class="spaces-progress" aria-hidden="true"><i></i></div>
  </section>
  <section id="prestasi">
   <h2>Cerita &amp; prestasi sekolah</h2>

@@ -411,7 +411,6 @@ if (hero && window.gsap) {
   const video = hero.querySelector('video');
   video.muted = true;
   const photos = [...hero.querySelectorAll('img')];
-  const pause = $('#pause');
   const reduced = still.matches;
   const title = hero.querySelector('h1');
   let titleTween, introTimeline;
@@ -433,15 +432,11 @@ if (hero && window.gsap) {
     gsap.killTweensOf('.scenery');
     gsap.set('.scenery',{y:0});
   });
-  const progress = $('.rail i');
   let index = -1, paused = reduced, timer, slide;
 
   function schedule() {
     timer?.kill();
-    timer = gsap.fromTo(progress, {scaleX:0}, {
-      scaleX:1, duration:6, ease:'none', paused,
-      onComplete:() => change(1)
-    });
+    timer = gsap.delayedCall(6, () => change(1)).paused(paused);
   }
   function change(direction) {
     slide?.progress(1);
@@ -455,7 +450,6 @@ if (hero && window.gsap) {
     }
     const next = photos[index];
     next.hidden = false;
-    $('#scene').textContent = next.alt;
     slide = gsap.timeline({
       defaults:{duration:still.matches ? 0 : 1.15,ease:'power3.inOut'},
       onComplete:() => { old.hidden = true; }
@@ -466,35 +460,14 @@ if (hero && window.gsap) {
   }
   function toggle(stop) {
     paused = stop;
-    pause.textContent = paused ? '▶' : 'Ⅱ';
-    pause.setAttribute('aria-label', paused ? 'Putar tayangan' : 'Jeda tayangan');
     if (index >= 0) timer.paused(paused);
     else if (paused) video.pause();
     else video.play().catch(() => {
       if (index >= 0 || paused) return;
-      toggle(true);
-      $('#scene').textContent = 'Putar video';
+      change(1);
     });
   }
-  $('#replay').onclick = () => {
-    timer?.kill();
-    slide?.progress(1);
-    photos.forEach(photo => { photo.hidden = true; });
-    index = -1;
-    video.hidden = false;
-    gsap.set(video,{xPercent:0});
-    $('.location').textContent = 'Halo, Stivers!';
-    $('#scene').textContent = 'Pembuka';
-    video.currentTime = 0;
-    toggle(false);
-  };
   video.onended = () => change(1);
-  video.ontimeupdate = () => {
-    if (index < 0 && video.duration) gsap.set(progress,{scaleX:video.currentTime/video.duration});
-  };
-  pause.onclick = () => toggle(!paused);
-  $('#prev').onclick = () => change(-1);
-  $('#next').onclick = () => change(1);
   let start;
   hero.addEventListener('touchstart', e => { start = e.touches[0]; }, {passive:true});
   hero.addEventListener('touchend', e => {
@@ -718,7 +691,7 @@ if (mapFrame && window.ResizeObserver) {
 
 const profileRibbon = document.querySelector('.profile-ribbon');
 if (profileRibbon) profileRibbon.append(profileRibbon.firstElementChild.cloneNode(true));
-if (profileRibbon && window.gsap && window.ScrollTrigger) {
+if (document.querySelector('.history') && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   // ScrollTrigger needs instant scroll restoration while measuring deep links.
   const root = document.documentElement;
@@ -752,14 +725,39 @@ if (profileRibbon && window.gsap && window.ScrollTrigger) {
             : 1,
           duration, ease: 'power1.inOut'
         }, start);
-      if (year) {
-        const target = Number(year.dateTime);
-        story.fromTo(year.firstElementChild, {textContent: target - 16}, {
-          textContent: target, snap: {textContent: 1}, duration, ease: 'power1.out'
-        }, start);
-      }
       stops.push(story.duration());
     });
+
+    // A year can enter the viewport after its timeline stage has finished.
+    const counters = new Map();
+    const yearObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const counter = counters.get(entry.target);
+        counter.visible = entry.intersectionRatio >= .5;
+      }
+      syncYears();
+    }, {threshold: .5});
+    for (const year of events.querySelectorAll('time')) {
+      const target = Number(year.dateTime);
+      const value = {year: target - 16};
+      const display = year.firstElementChild;
+      const tween = gsap.to(value, {
+        year: target, paused: true, duration: 1.6, ease: 'power1.inOut',
+        onUpdate: () => { display.textContent = Math.round(value.year); }
+      });
+      counters.set(year, {tween, visible: false, active: false, target});
+      yearObserver.observe(year);
+    }
+    function syncYears() {
+      for (const [year, counter] of counters) {
+        const active = counter.visible && gsap.getProperty(year.parentElement, 'opacity') > .2;
+        if (active === counter.active) continue;
+        counter.active = active;
+        if (active) counter.tween.restart();
+        else counter.tween.progress(1).pause();
+      }
+    }
+    story.eventCallback('onUpdate', syncYears);
 
     let playback;
     function moveTo(stage) {
@@ -771,13 +769,166 @@ if (profileRibbon && window.gsap && window.ScrollTrigger) {
         ease: 'none'
       });
     }
-    items.forEach((item, i) => {
-      ScrollTrigger.create({
-        trigger: item, start: 'top 74%',
-        onEnter: () => moveTo(i + 1),
-        onLeaveBack: () => moveTo(i)
-      });
+    let currentStage = -1;
+    function updateStory() {
+      const top = events.getBoundingClientRect().top;
+      const stage = items.filter(item => top + item.offsetTop <= innerHeight * .74).length;
+      if (stage === currentStage) return;
+      currentStage = stage;
+      if (top > innerHeight || top + events.offsetHeight < 0) {
+        playback?.kill();
+        story.time(stops[stage]);
+      } else {
+        moveTo(stage);
+      }
+    }
+    ScrollTrigger.create({
+      trigger: events, start: 'top bottom', end: 'bottom top',
+      onUpdate: updateStory, onRefresh: updateStory
     });
-    return () => playback?.kill();
+    updateStory();
+    return () => {
+      playback?.kill();
+      yearObserver.disconnect();
+      for (const [year, counter] of counters) year.firstElementChild.textContent = counter.target;
+    };
+  });
+}
+
+const spaces = document.querySelector('.spaces');
+const spacesTrack = spaces?.querySelector('.spaces-track');
+const spacesBar = document.querySelector('.spaces-progress i');
+if (spaces && location.hash === '#fasilitas') {
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) return;
+    requestAnimationFrame(() => {
+      if (location.hash === '#fasilitas') {
+        document.getElementById('fasilitas').scrollIntoView({behavior: 'instant'});
+      }
+    });
+  }, {once: true});
+}
+if (spacesTrack?.childElementCount > 1 && spacesBar && window.gsap) {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const slides = [...spacesTrack.children];
+    const count = slides.length;
+    const copy = slide => {
+      const clone = slide.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      return clone;
+    };
+    const before = copy(slides[count - 1]);
+    const after = copy(slides[0]);
+    spaces.scrollLeft = 0;
+    spaces.classList.add('is-playing');
+    spacesTrack.prepend(before);
+    spacesTrack.append(after);
+    let index = 1, visible = false, hovering = false, movement, drag;
+    const step = () => slides[0].getBoundingClientRect().left - before.getBoundingClientRect().left;
+    const wrap = gsap.utils.wrap(1, count + 1);
+    function align() {
+      index = wrap(index);
+      gsap.set(spacesTrack, {x: -index * step()});
+    }
+    align();
+
+    function goTo(next, duration = .85, manual = false) {
+      timer.pause();
+      movement?.kill();
+      index = gsap.utils.clamp(0, count + 1, next);
+      movement = gsap.timeline({
+        defaults: {duration, ease: manual ? 'power2.out' : 'power2.inOut'},
+        onComplete() {
+          // Swap the edge copy for its original at the same visible position.
+          align();
+          timer.pause(0);
+          gsap.set(spacesBar, {scaleX: 0, transformOrigin: 'left center'});
+          movement = null;
+          sync();
+        }
+      });
+      movement.to(spacesTrack, {x: -index * step()}, 0);
+      movement.to(spacesBar, {scaleX: manual ? 1 : 0}, 0);
+    }
+
+    const timer = gsap.fromTo(spacesBar, {scaleX: 0}, {
+      scaleX: 1, duration: 5, ease: 'none', paused: true,
+      onComplete: () => goTo(index + 1)
+    });
+    const sync = () => timer.paused(!visible || hovering || !!drag || !!movement || spaces.matches(':focus-visible'));
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(spaces);
+    const resize = new ResizeObserver(() => {
+      drag = null;
+      movement?.kill();
+      align();
+      timer.pause(0);
+      gsap.set(spacesBar, {scaleX: 0, transformOrigin: 'left center'});
+      movement = null;
+      sync();
+    });
+    resize.observe(spaces);
+    const controls = new AbortController();
+    const options = {signal: controls.signal};
+    spaces.addEventListener('pointerenter', e => {
+      hovering = e.pointerType === 'mouse';
+      sync();
+    }, options);
+    spaces.addEventListener('pointerleave', () => { hovering = false; sync(); }, options);
+    spaces.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0 || drag) return;
+      movement?.kill();
+      movement = null;
+      timer.pause();
+      spaces.setPointerCapture(e.pointerId);
+      drag = {
+        id: e.pointerId, start: e.clientX, x: gsap.getProperty(spacesTrack, 'x'),
+        step: step()
+      };
+    }, options);
+    spaces.addEventListener('pointermove', e => {
+      if (drag?.id !== e.pointerId) return;
+      const delta = e.clientX - drag.start;
+      const x = drag.x + delta;
+      gsap.set(spacesBar, {
+        transformOrigin: delta < 0 ? 'right center' : 'left center',
+        scaleX: Math.min(1, Math.abs(delta) / drag.step)
+      });
+      gsap.set(spacesTrack, {x: gsap.utils.clamp(-(count + 1) * drag.step, 0, x)});
+    }, options);
+    function finishDrag(e) {
+      if (drag?.id !== e.pointerId) return;
+      const delta = e.clientX - drag.start;
+      const swipe = e.type === 'pointerup' && Math.abs(delta) > 24;
+      const position = -drag.x / drag.step;
+      const next = swipe ? (delta < 0 ? Math.floor(position + .001) + 1 : Math.ceil(position - .001) - 1) : Math.round(position);
+      drag = null;
+      hovering = false;
+      goTo(next, .5, swipe);
+    }
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      spaces.addEventListener(event, finishDrag, options);
+    }
+    spaces.addEventListener('focus', sync, options);
+    spaces.addEventListener('blur', sync, options);
+    spaces.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      sync();
+      goTo(index + (e.key === 'ArrowRight' ? 1 : -1));
+    }, options);
+    return () => {
+      controls.abort();
+      observer.disconnect();
+      resize.disconnect();
+      movement?.kill();
+      before.remove();
+      after.remove();
+      spacesTrack.style.removeProperty('transform');
+      spaces.classList.remove('is-playing');
+    };
   });
 }
