@@ -1,92 +1,26 @@
 (() => {
-  // Demo lokal. Ganti penyimpanan dan pemeriksaan peran dengan API terautentikasi.
-  const admin = new URLSearchParams(location.search).get('mode') === 'admin';
   const get = id => document.getElementById(id);
   document.body.append(get('news-dialogs').content);
-  const reader = get('reader'), publisher = get('publisher');
-  const form = publisher.querySelector('form');
+  const reader = get('reader');
   const list = get('news-list'), status = get('news-status'), topic = get('topic');
-  const store = 'stibajra.news.v1';
   const accounts = [
     {id:'demo-01',name:'Adi Pratama',group:'X PPLG'},
     {id:'demo-02',name:'Siswa Demo 2',group:'XI DKV'}
   ];
-  const sessionKey = 'stibajra.demo.student';
-  let student, pending, reporting;
-  try { if (!admin) student = accounts.find(a => a.id === sessionStorage.getItem(sessionKey)); } catch {}
-  const login = get('news-login'), report = get('news-report');
-  const accountButton = get('news-account');
-  const keyFor = (id,account) => 'stibajra.news-log.'+id+'.'+account.id;
-  const logFor = (id,account) => JSON.parse(localStorage.getItem(keyFor(id,account)) || 'null') || {};
-  function record(id,acknowledge = false) {
-    const log = logFor(id,student);
-    const now = new Date().toISOString();
-    if (acknowledge) log.confirmed ||= now;
-    else {
-      log.first ||= now;
-      log.last = now;
-    }
-    localStorage.setItem(keyFor(id,student),JSON.stringify(log));
+  let snapshot,student,records=[],view='all',opened,serial=0
+  const accountButton=get('news-account')
+  accountButton.onclick=async()=>{
+    await requestPortal('logout')
+    sessionStorage.removeItem('stibajra.demo.student')
+    refresh()
   }
-  const stamp = value => new Date(value).toLocaleString('id-ID',{
-    timeZone:'Asia/Makassar',dateStyle:'medium',timeStyle:'medium'
-  });
-  function updateReport() {
-    const rows = get('report-rows');
-    rows.replaceChildren();
-    for (const account of accounts) {
-      const log = logFor(reporting.id,account);
-      if (!log.first) continue;
-      const row = el('li','');
-      row.append(el('strong',account.name+' · '+account.group),
-        el('p','Pertama dibuka · '+stamp(log.first)));
-      if (log.last !== log.first) row.append(el('p','Terakhir dibuka · '+stamp(log.last)));
-      row.append(el('p',log.confirmed ? 'Sudah baca penuh · '+stamp(log.confirmed) : 'Belum dikonfirmasi'));
-      rows.append(row);
-    }
-    if (!rows.childElementCount) rows.append(el('li','Belum ada siswa yang membuka pengumuman ini.'));
-  }
-  function signIn(id) {
-    pending = id;
-    login.querySelector('[role=alert]').textContent = '';
-    login.showModal();
-  }
-  if (!admin) {
-    for (const account of accounts) get('student-id').add(new Option(account.name+' · '+account.group,account.id));
-    accountButton.onclick = () => {
-      if (!student) return;
-      sessionStorage.removeItem(sessionKey);
-      student = null;
-      view = 'all';
-      refresh();
-    };
-    login.querySelector('form').onsubmit = event => {
-      event.preventDefault();
-      const id = get('student-id').value;
-      try { sessionStorage.setItem(sessionKey,id); }
-      catch {
-        login.querySelector('[role=alert]').textContent = 'Izinkan penyimpanan browser untuk masuk.';
-        return;
-      }
-      student = accounts.find(a => a.id === id);
-      login.close();
-      refresh();
-      const item = records.find(x => x.id === pending);
-      if (item) open(item);
-    };
-    get('cancel-login').onclick = () => login.close();
-    for (const link of document.querySelectorAll('header a[href^="login.html"]')) {
-      link.addEventListener('click',event => {
-        if (student) { event.preventDefault(); location.href = 'dashboard.html'; }
-      });
-    }
-  } else accountButton.hidden = true;
+  const read=id=>records.find(item=>item.id===id)?.confirmed
   const heading = document.querySelector('.news-top h1');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let lastTitle, timer;
   function animateFilter() {
     const suffix = {all:'',new:'Belum Dibaca',read:'Sudah Dibaca'}[view];
-    const title = [admin?'Kelola pengumuman':'Pengumuman',topic.value,suffix].filter(Boolean).join(' ');
+    const title = ['Pengumuman',topic.value,suffix].filter(Boolean).join(' ');
     if (lastTitle === title) return;
     const animate = lastTitle && !reduced.matches;
     lastTitle = title;
@@ -110,13 +44,6 @@
     target.animate([{opacity:.15,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],
       {duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
   }
-  const examples = [
-    {id:'demo-osis',topic:'OSIS',headline:'Rapat persiapan kegiatan OSIS',date:'2026-12-21',start:'08:00',end:'09:30',place:'Aula sekolah',outfit:'Seragam putih abu-abu',teacher:'Pembina OSIS',admin:'Admin sekolah',body:'Setiap perwakilan kelas membawa usulan kegiatan. Peserta akan menyusun jadwal dan membagi tugas panitia.'},
-    {id:'demo-lomba',topic:'Lomba',headline:'Seleksi lomba desain poster',date:'2026-12-22',start:'10:00',end:'12:00',place:'Laboratorium komputer',outfit:'Seragam jurusan',teacher:'Guru DKV',admin:'Admin sekolah',body:'Peserta membuat poster bertema lingkungan sekolah. Bawa alat tulis dan sketsa awal.'}
-  ];
-  let view = 'all', opened, records = [];
-  const read = id => !!student && !!logFor(id,student).confirmed;
-  const fetchList = () => JSON.parse(localStorage.getItem(store) || 'null') ?? examples;
   const date = (item,long=false) => new Date(item.date+'T12:00:00+08:00').toLocaleDateString('id-ID',{
     timeZone:'Asia/Makassar',dateStyle:long?'full':'medium'
   });
@@ -130,13 +57,13 @@
     return node;
   }
   function render() {
-    accountButton.hidden = admin || !student;
-    if (student) accountButton.textContent = student.name+' · Keluar';
-    if (!admin) {
-      for (const link of document.querySelectorAll('header a[href^="login.html"]')) {
+    accountButton.hidden = !student || preview;
+    if(preview){accountButton.hidden=false;accountButton.textContent='Demo siswa · Kembali ke admin';accountButton.onclick=()=>location.assign('admin.html#news')}
+    else if (student) accountButton.textContent = student.name+' · Keluar';
+      for (const link of document.querySelectorAll('header a[href^="login.html"],header a[href="dashboard.html"]')) {
+        link.href=student?'dashboard.html':'login.html?from=pengumuman'
         link.lastChild.textContent = student ? 'Portal' : 'Login';
         link.title = student ? 'Buka portal siswa' : 'Login siswa';
-      }
     }
     trigger.textContent = topic.selectedOptions[0].text;
     choices.forEach((button,i) => button.setAttribute('aria-pressed', i === topic.selectedIndex));
@@ -145,7 +72,7 @@
     for (const item of records) {
       const seen = read(item.id);
       if (topic.value && topic.value !== item.topic) continue;
-      if (!student && !admin && view !== 'all') continue;
+      if (!student && view !== 'all') continue;
       if (view === 'new' && seen || view === 'read' && !seen) continue;
       const row = el('li','','news-item');
       const button = el('button','','news-open');
@@ -153,54 +80,38 @@
       when.append(el('small',hours(item)));
       const copy = el('span','','news-copy');
       copy.append(el('strong',item.headline),el('small',category(item)+' · '+source(item)));
-      button.append(when,copy,el('span',admin?'Pratinjau':!student?'Masuk':seen?'Sudah dibaca':'Baru',admin || seen?'news-meta':'news-meta fresh'));
-      button.onclick = () => open(item);
+      button.append(when,copy,el('span',!student?'Masuk':seen?'Sudah dibaca':'Baru',seen?'news-meta':'news-meta fresh'));
+      button.dataset.id=item.id; button.onclick = () => open(item);
       row.append(button);
-      if (admin) {
-        const history = el('button','Pembaca','news-history');
-        history.setAttribute('aria-label','Pembaca '+item.headline);
-        history.onclick = () => {
-          reporting = item;
-          get('report-name').textContent = item.headline;
-          updateReport();
-          report.showModal();
-        };
-        row.append(history);
-        const remove = el('button','Hapus','news-remove');
-        remove.setAttribute('aria-label','Hapus '+item.headline);
-        remove.onclick = () => {
-          if (!confirm('Hapus “'+item.headline+'” dari daftar siswa?')) return;
-          try {
-            localStorage.setItem(store,JSON.stringify(fetchList().filter(x => x.id !== item.id)));
-            for (const account of accounts) localStorage.removeItem(keyFor(item.id,account));
-            refresh();
-            status.textContent = 'Pengumuman dihapus.';
-          } catch { status.textContent = 'Pengumuman gagal dihapus. Periksa penyimpanan browser.'; }
-        };
-        row.append(remove);
-      }
       list.append(row);
     }
-    status.textContent = !student && !admin && view !== 'all' ? 'Masuk untuk melihat status baca akunmu.' : list.childElementCount ? (admin?'Demo admin. Perubahan tersimpan di browser ini.':'') :
+    status.textContent = !student && view !== 'all' ? 'Masuk untuk melihat status baca akunmu.' : list.childElementCount ? '' :
       !records.length?'Belum ada pengumuman dari sekolah.':'Tidak ada pengumuman yang cocok dengan filter ini.';
     animateFilter();
-    if (report.open) {
-      if (records.some(x => x.id === reporting.id)) updateReport();
-      else report.close();
-    }
+
   }
-  function refresh() {
-    try {
-      records = fetchList();
-      render();
-      if (reader.open && !records.some(x => x.id === opened.id)) {
-        reader.close();
-        status.textContent = 'Admin telah menghapus pengumuman ini.';
+  async function refresh(){
+    const version=++serial
+    if(!portalReady&&!preview){status.textContent='Server pengumuman belum terhubung.';return}
+    try{
+      const feed=await requestPortal('feed')
+      if(version!==serial)return
+      const key=JSON.stringify(feed)
+      if(snapshot===key)return
+      snapshot=key
+      student=feed.student&&(accounts.find(a=>a.id===feed.student)||{name:feed.student})
+      records=feed.items
+      const focused=document.activeElement.closest('.news-open')?.dataset.id
+      render()
+      if(focused)Array.from(list.querySelectorAll('button')).find(b=>b.dataset.id===focused)?.focus({preventScroll:true})
+      if(reader.open&&(!student||!records.some(x=>x.id===opened.id&&x.revision===opened.revision))){
+        reader.close()
+        status.textContent='Pengumuman atau sesi berubah. Silakan periksa daftar terbaru.'
       }
-    } catch { status.textContent = 'Pengumuman tidak dapat dimuat. Periksa penyimpanan browser.'; }
+    }catch{snapshot=null;status.textContent='Koneksi terputus. Mencoba kembali…'}
   }
-  function open(item) {
-    if (!admin && !student) return signIn(item.id);
+  function open(item){
+    if(!student){location.href='login.html?from=pengumuman';return}
     opened = item;
     get('headline').textContent = item.headline;
     get('origin').textContent = category(item);
@@ -211,62 +122,23 @@
       get('facts').append(el('dt',label),el('dd',value));
     }
     reader.querySelector('[role=alert]').textContent = '';
-    get('ack').textContent = admin || read(item.id) ? 'Tutup pengumuman' : 'Sudah baca penuh';
+    get('ack').textContent = read(item.id) ? 'Tutup pengumuman' : 'Sudah baca penuh';
     reader.showModal();
-    if (!admin) {
-      try { record(item.id); }
-      catch { reader.querySelector('[role=alert]').textContent = 'Waktu buka gagal disimpan.'; }
-    }
-    reader.focus({preventScroll:true});
-    reader.scrollTop = 0;
+
+    requestPortal('open',{id:item.id,revision:item.revision}).catch(()=>reader.querySelector('[role=alert]').textContent='Waktu buka belum tersimpan.')
+    reader.focus({preventScroll:true})
+    reader.scrollTop=0
   }
-  reader.oncancel = event => {
-    if (!admin && !read(opened.id)) event.preventDefault();
-  };
-  get('ack').onclick = () => {
-    if (!admin) {
-      try { record(opened.id,true); }
-      catch {
-        reader.querySelector('[role=alert]').textContent = 'Status baca tidak tersimpan. Izinkan penyimpanan browser lalu coba lagi.';
-        return;
-      }
-    }
-    reader.close();
-    refresh();
-  };
-  if (admin) {
-    document.querySelector('#news h1').textContent = 'Kelola pengumuman';
-    get('read-filter').hidden = true;
-    get('compose').hidden = false;
-    const alert = form.querySelector('[role=alert]');
-    form.elements.topic.append(...Array.from(topic.options).slice(1).map(option => option.cloneNode(true)));
-    get('compose').onclick = () => {
-      form.reset();
-      alert.textContent = '';
-      if (topic.value) form.elements.topic.value = topic.value;
-      publisher.showModal();
-    };
-    get('dismiss').onclick = () => publisher.close();
-    form.onsubmit = event => {
-      event.preventDefault();
-      const item = Object.fromEntries(new FormData(form));
-      if (item.end <= item.start || !item.body.trim()) {
-        alert.textContent = item.end <= item.start ? 'Jam selesai harus setelah jam mulai.' : 'Isi rincian kegiatan.';
-        return;
-      }
-      try {
-        item.id = crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join('-');
-        localStorage.setItem(store,JSON.stringify([item,...fetchList()]));
-        topic.value = '';
-        publisher.close();
-        refresh();
-        status.textContent = 'Pengumuman diterbitkan.';
-      } catch { alert.textContent = 'Gagal menerbitkan. Periksa penyimpanan browser.'; }
-    };
-  } else {
-    publisher.remove();
-    get('compose').remove();
+  reader.oncancel=e=>{if(!read(opened.id))e.preventDefault()}
+  get('ack').onclick=async()=>{
+    const item=opened
+    try{
+      if(!read(item.id))await requestPortal('confirm',{id:item.id,revision:item.revision})
+      if(item===opened)reader.close()
+      refresh()
+    }catch{reader.querySelector('[role=alert]').textContent='Belum tersimpan. Coba lagi.'}
   }
+
   const picker = get('topic-picker');
   const trigger = get('topic-toggle');
   const menu = get('topic-menu');
@@ -344,13 +216,11 @@
   });
   topic.hidden = true;
   picker.hidden = false;
-  if (!admin) setupGlassFilter(get('read-filter'), tab => {
+  setupGlassFilter(get('read-filter'), tab => {
     view = tab.dataset.view;
     render();
   });
-  window.addEventListener('storage',event => {
-    if (!event.key || event.key === store || event.key.startsWith('stibajra.news-log.')) refresh();
-  });
-  window.addEventListener('pageshow',refresh);
-  refresh();
-})();
+  window.addEventListener('pageshow',refresh)
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
+  setInterval(()=>{if(!document.hidden)refresh()},5000)
+})()

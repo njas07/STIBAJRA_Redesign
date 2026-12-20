@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="pengumuman.css">
 <script defer src="glass-filter.js"></script>
 <script defer src="pengumuman.js"></script>
-</head>
+<script src="portal.js"></script></head>
 <body class="home notices">
 <header>
  <a class="brand" href="index.html"><img src="assets/logo-original.png" width="512" height="512" alt="SMK TI Bali Global Jimbaran"></a>
@@ -40,7 +40,6 @@
  <div class="news-top">
   <h1><span aria-hidden="true">Pengumuman</span></h1>
   <button id="news-account" hidden></button>
-  <button class="btn" id="compose" hidden>Tambah pengumuman</button>
  </div>
  <div class="news-tools">
   <div id="read-filter" role="group" aria-label="Status baca">
@@ -73,44 +72,7 @@
    <button id="ack" class="btn">Sudah baca penuh</button>
   </div>
  </dialog>
- <dialog id="publisher" aria-labelledby="compose-title">
-  <form class="news-scroll">
-   <h2 id="compose-title">Pengumuman baru</h2>
-   <label>Judul kegiatan<input required maxlength="110" name="headline" pattern=".*\S.*"></label>
-   <label>Kategori<select name="topic"></select></label>
-   <label>Nama admin penerbit<input required name="admin" maxlength="80" pattern=".*\S.*"></label>
-   <label>Guru pemberi informasi (opsional)<input name="teacher" maxlength="100"></label>
-   <label>Tanggal kegiatan<input required type="date" name="date" min="1000-01-01" max="9999-12-31"></label>
-   <div class="news-pair">
-    <label>Mulai (WITA)<input required type="time" name="start"></label>
-    <label>Selesai (WITA)<input required type="time" name="end"></label>
-   </div>
-   <label>Lokasi<input required name="place" maxlength="150" pattern=".*\S.*"></label>
-   <label>Pakaian<input required name="outfit" maxlength="150" pattern=".*\S.*"></label>
-   <label>Rincian kegiatan<textarea required name="body" rows="4" maxlength="4000"></textarea></label>
-   <p role="alert"></p>
-   <div class="news-pair"><button type="button" id="dismiss">Batal</button><button class="btn">Terbitkan</button></div>
-  </form>
- </dialog>
- <dialog id="news-login" aria-labelledby="sign-title">
-  <form class="news-scroll">
-   <h2 id="sign-title">Masuk sebagai siswa</h2>
-   <p>Pilih akun demo untuk membaca pengumuman lengkap. Admin dapat melihat waktu kamu membuka dan mengonfirmasi pengumuman.</p>
-   <label>Akun siswa<select required id="student-id"><option value="">Pilih akun demo</option></select></label>
-   <p role="alert"></p>
-   <div class="news-pair"><button type="button" id="cancel-login">Batal</button><button class="btn">Masuk</button></div>
-  </form>
- </dialog>
- <dialog id="news-report" aria-labelledby="report-title">
-  <div class="news-scroll">
-   <h2 id="report-title">Riwayat pembaca</h2>
-   <p id="report-name"></p>
-   <small>Waktu Indonesia Tengah (WITA) · Data demo</small>
-   <ul id="report-rows"></ul>
-   <form method="dialog"><button class="btn">Tutup</button></form>
-  </div>
- </dialog>
-</template>
+ </template>
 <footer class="school-footer">
  <div class="contact">
   <div class="footer-brand"><img src="assets/logo-original.png" width="84" height="84" alt="" loading="lazy">

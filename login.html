@@ -7,7 +7,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('stibajra-theme')||'light'}catch{}</script>
 <link rel="stylesheet" href="login.css">
 <script defer src="login.js"></script>
-</head>
+<script src="portal.js"></script></head>
 <body>
 <a class="close" href="index.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Kembali</a>
 <button id="theme" aria-label="Mode gelap">
@@ -24,17 +24,17 @@
   <div class="welcome-text" id="welcomeText">Selamat<br>datang</div>
   <form class="form login">
    <h2>Masuk</h2>
-   <small>Portal demo · Gunakan sandi contoh</small>
+   <small role="status">Masuk dengan akun siswa atau admin</small>
    <div class="entry">
-    <label for="account">Akun demo</label>
-    <select class="field" id="account"><option value="demo-01">Adi Pratama · X PPLG</option><option value="demo-02">Siswa Demo 2 · XI DKV</option></select>
-    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    <label for="account">Nama pengguna</label>
+    <input id="account" class="field" required autocomplete="username" placeholder="Nama pengguna">
    </div>
    <div class="entry">
     <label for="login-password">Sandi</label>
-    <input class="field" id="login-password" type="password" placeholder="Sandi contoh" autocomplete="off" required>
+    <input class="field" id="login-password" type="password" placeholder="Masukkan sandi" autocomplete="current-password" required>
     <button class="reveal" type="button" aria-controls="login-password" aria-label="Tampilkan sandi"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
    </div>
+   <button class="forgot" type="button">Lupa sandi?</button>
    <button class="btn">Masuk</button>
    <div class="switch">Belum punya akun?<button type="button" data-switch="register">Daftar</button></div>
   </form>
@@ -66,6 +66,32 @@
   </form>
  </div>
 </main>
+<dialog id="recovery" aria-labelledby="recovery-title">
+ <h2 id="recovery-title" tabindex="-1"></h2>
+ <p>Simulasi tanpa email sungguhan. Gunakan data contoh.</p>
+ <form id="request-link">
+  <div class="entry"><label for="recovery-email">Email akun siswa</label>
+  <input class="field" id="recovery-email" type="email" autocomplete="email" placeholder="nama@contoh.id" required maxlength="254"></div>
+  <button class="btn">Kirim tautan reset</button>
+ </form>
+ <div id="inbox" hidden>
+  <p>Jika email terdaftar, tautan akan dikirim ke kotak masuk. Periksa juga folder spam.</p>
+  <button class="btn" type="button">Buka tautan simulasi</button>
+  <button type="button" class="forgot">Ganti email</button>
+ </div>
+ <form id="new-password" hidden>
+  <div class="entry"><label for="reset-email">Email</label><input class="field" id="reset-email" readonly></div>
+  <div class="entry"><label for="new-secret">Sandi baru (minimal 12 karakter)</label>
+<input class="field" type="password" id="new-secret" autocomplete="new-password" minlength="12" maxlength="128" required>
+<button class="reveal" type="button" aria-controls="new-secret" aria-label="Tampilkan sandi"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></div>
+  <div class="entry"><label for="repeat-secret">Konfirmasi sandi baru</label>
+<input class="field" type="password" id="repeat-secret" autocomplete="new-password" minlength="12" maxlength="128" required>
+<button class="reveal" type="button" aria-controls="repeat-secret" aria-label="Tampilkan sandi"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></div>
+  <button class="btn">Atur ulang sandi</button>
+ </form>
+ <p id="complete" hidden>Simulasi selesai. Sandi akun asli tidak berubah.</p>
+ <button class="return-login" type="button">Kembali ke Masuk</button>
+</dialog>
 <div class="loader" id="loader"></div>
 <div class="brand" id="brand">
   <div class="logo">

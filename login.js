@@ -131,7 +131,7 @@ async function switchMode(mode) {
     await slideContent(false)
     card.dataset.mode = mode
     get('#welcomeText').innerHTML = mode === 'login' ? 'Selamat<br>datang' : 'Halo!'
-    for (const form of document.forms) form.inert = !form.classList.contains(mode)
+    for (const form of card.querySelectorAll('form')) form.inert = !form.classList.contains(mode)
     await slideContent(true)
   } finally {
     card.inert = false
@@ -144,13 +144,86 @@ document.querySelectorAll('[data-switch]').forEach(btn => btn.onclick = () => sw
 get('.register').onsubmit = event => {
   event.preventDefault()
   event.target.reset()
-  get('.login small').textContent = 'Simulasi selesai. Pilih akun demo untuk masuk.'
+  get('.login small').textContent = 'Simulasi selesai. Ketik demo-01 untuk masuk.'
   switchMode('login')
 }
-get('.login').onsubmit = event => {
+if(preview){
+  const form=get('.login')
+  form.querySelector('h2').textContent='Portal sekolah'
+  form.querySelector('small').textContent='Pratinjau menggunakan data contoh di tab ini.'
+  for(const field of form.querySelectorAll('.entry,.forgot,.switch')){
+    field.hidden=true
+    field.style.display='none'
+    field.querySelectorAll('input').forEach(input=>input.disabled=true)
+  }
+  const button=form.querySelector('.btn')
+  button.textContent='Coba dashboard admin'
+  const local=document.createElement('a')
+  local.href=localPortal+'/login.html?from=index'
+  local.textContent='Masuk lewat XAMPP'
+  local.className='local-login'
+  form.append(local)
+  const hint=document.createElement('small')
+  hint.textContent='Jalankan MySQL dan Mulai-Admin.cmd di komputer ini.'
+  form.append(hint)
+}
+get('.login').onsubmit = async event => {
   event.preventDefault()
-  try { sessionStorage.setItem('stibajra.demo.student',get('select').value) }
-  catch { get('.login small').textContent = 'Izinkan penyimpanan sesi untuk masuk.'; return }
+  if(preview)return location.assign('admin.html')
+  const name=get('#account').value.trim()
+  const note=get('.login small')
+  if(!portalReady){
+    note.textContent='Server sekolah belum terhubung.'
+    return
+  }
+  const submit=get('.login .btn')
+  submit.disabled=true
+  try{
+    const user=await requestPortal('login',{name,password:get('#login-password').value})
+    sessionStorage.removeItem('stibajra.demo.student')
+    if(user.role!=='Siswa')return location.replace('admin.html')
+    sessionStorage.setItem('stibajra.demo.student',user.name)
+    location.replace(from==='pengumuman'?back:'dashboard.html')
+  }catch(error){
+    note.textContent=error.message==='429'?'Akses dibatasi sementara. Coba lagi nanti.':'Gagal masuk. Periksa akun dan koneksi.'
+  }finally{submit.disabled=false}
+}
+const recovery = get('#recovery')
+const stages = {
+  'request-link': 'Lupa sandi?',
+  inbox: 'Periksa email',
+  'new-password': 'Atur ulang sandi',
+  complete: 'Sandi cocok'
+}
+function showStage(stage) {
+  for (const id of Object.keys(stages)) get('#'+id).hidden = id !== stage
+  const heading = get('#recovery-title')
+  heading.textContent = stages[stage]
+  heading.focus()
+}
+get('.login .forgot').onclick = () => {
+  setPasswordVisibility(get('.login .reveal'), false)
+  recovery.showModal()
+  showStage('request-link')
+}
+get('#request-link').onsubmit = event => {
+  event.preventDefault()
+  get('#reset-email').value = get('#recovery-email').value
+  showStage('inbox')
+}
+get('#inbox .btn').onclick = () => showStage('new-password')
+get('#inbox .forgot').onclick = () => showStage('request-link')
+const repeatSecret = get('#repeat-secret')
+get('#new-password').oninput = () => {
+  repeatSecret.setCustomValidity(repeatSecret.value === get('#new-secret').value ? '' : 'Kedua sandi harus sama.')
+}
+get('#new-password').onsubmit = event => {
+  event.preventDefault()
   event.target.reset()
-  location.replace(from === 'pengumuman' ? back : 'dashboard.html')
+  showStage('complete')
+}
+get('.return-login').onclick = () => recovery.close()
+recovery.onclose = () => {
+  recovery.querySelectorAll('form').forEach(form => form.reset())
+  repeatSecret.setCustomValidity('')
 }

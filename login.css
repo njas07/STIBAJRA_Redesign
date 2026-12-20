@@ -213,3 +213,20 @@ input::-ms-reveal {display:none}
  .form {padding-inline:1%}
  .form h2 {font-size:1.55rem}
 }
+
+.forgot,.return-login {border:0;background:none;color:var(--card-border);font-size:.9rem;font-weight:600}
+.login .forgot {align-self:flex-end;margin-block:-8px;padding:0}
+#recovery {margin:auto;width:min(440px,94vw);max-height:92dvh;overflow:auto;padding:clamp(20px,5vw,32px);border:1px solid var(--field-line);border-radius:20px;background:var(--card);color:var(--ink)}
+#recovery::backdrop {background:#050d20aa}
+#recovery h2 {outline:none;font-size:1.6rem}
+#recovery p {font-size:.92rem;line-height:1.55;color:var(--muted);margin:12px 0 20px}
+#recovery :is(form,#inbox):not([hidden]) {display:grid;gap:16px}
+#recovery .btn {background:var(--accent);color:#0a1020;box-shadow:none}
+.return-login {width:100%;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){
+ #recovery[open] {animation:recover-in .28s ease-out}
+ @keyframes recover-in {from{opacity:0;transform:translateY(16px)}}
+}
+
+.local-login{display:grid;place-items:center;min-height:44px;border:1px solid var(--field-line);border-radius:24px;color:var(--ink);font-weight:600;text-decoration:none;margin:8px 0}
+.local-login:hover{background:var(--bg)}
