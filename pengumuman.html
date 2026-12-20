@@ -9,8 +9,10 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="assets/gsap.min.js"></script>
 <script defer src="script.js"></script>
+<link rel="stylesheet" href="pengumuman.css">
+<script defer src="pengumuman.js"></script>
 </head>
-<body class="bulletin">
+<body class="home notices">
 <header>
  <a class="brand" href="index.html"><img src="assets/logo-original.png" width="512" height="512" alt="SMK TI Bali Global Jimbaran"></a>
  <nav id="links">
@@ -18,7 +20,7 @@
   <a href="kalender.html">Kalender Akademik</a><a href="pengumuman.html">Pengumuman</a>
   <a href="https://smktibg-jimbaran.sch.id/tenaga-pendidik-dan-kependidikan-smk-ti-bali-global-jimbaran/">Tenaga Pendidik dan Kependidikan</a>
   <a href="https://smktibg-jimbaran.sch.id/PPDB-Online/">SPMB Online</a>
-  <a class="mobile" href="dashboard.html">Portal siswa · Demo</a>
+  <a class="mobile" href="dashboard.html">Login</a>
  </nav>
  <div class="controls">
   <button id="theme" aria-label="Mode gelap">
@@ -29,23 +31,85 @@
     </svg>
    </span>
   </button>
-  <a class="btn desktop" href="dashboard.html" title="Buka demo portal siswa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>Login</a>
+  <a class="btn desktop" href="dashboard.html" title="Login siswa"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>Login</a>
   <button class="mobile" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button>
  </div>
 </header>
-<main>
- <section>
-  <a class="back" href="index.html">&larr; Beranda</a>
-  <h1>Pengumuman</h1>
-  <p>Informasi kegiatan siswa, lomba, dan libur daerah.</p>
-  <div class="filters"><button>Semua</button><button>OSIS</button><button>Lomba</button><button>Libur daerah</button></div>
-  <div class="entries">
-   <article data-tags="OSIS"><small>OSIS</small><h2>Kegiatan OSIS</h2><p>Agenda OSIS akan diumumkan setelah jadwal disahkan.</p></article>
-   <article data-tags="Lomba"><small>Lomba</small><h2>Kompetisi siswa</h2><p>Belum ada jadwal lomba terverifikasi.</p></article>
-   <article data-tags="Libur daerah"><small>Libur daerah</small><h2>Libur sekolah</h2><p>Belum ada pengumuman libur daerah. Lihat juga <a href="kalender.html">Kalender Akademik</a>.</p></article>
+<main id="news">
+ <div class="news-top">
+  <h1><span aria-hidden="true">Pengumuman</span></h1>
+  <button id="news-account" hidden></button>
+  <button class="btn" id="compose" hidden>Tambah pengumuman</button>
+ </div>
+ <div class="news-tools">
+  <div id="read-filter" role="group" aria-label="Status baca">
+   <button aria-pressed="true" data-view="all">Semua</button>
+   <button aria-pressed="false" data-view="new">Belum dibaca</button>
+   <button aria-pressed="false" data-view="read">Sudah dibaca</button>
   </div>
- </section>
+  <select id="topic" aria-label="Kategori pengumuman">
+   <option value="">Semua kategori</option><option>Akademik</option><option>OSIS</option><option>Lomba</option><option>Libur daerah</option><option>Umum</option>
+  </select>
+  <div id="topic-picker" hidden>
+   <button id="topic-toggle" aria-expanded="false" aria-controls="topic-menu">Semua kategori</button>
+   <div id="topic-menu" role="group" aria-label="Kategori pengumuman" hidden><span class="lens" aria-hidden="true"></span></div>
+  </div>
+ </div>
+ <p id="news-status" role="status"></p>
+ <ul id="news-list"></ul>
+ <noscript>Aktifkan JavaScript untuk membaca pengumuman.</noscript>
 </main>
+<template id="news-dialogs">
+ <dialog id="reader" aria-labelledby="headline">
+  <div class="news-scroll">
+   <p id="origin"></p>
+   <h2 id="headline"></h2>
+   <p id="author"></p>
+   <dl id="facts"></dl>
+   <h3>Rincian kegiatan</h3>
+   <p id="description"></p>
+   <p role="alert"></p>
+   <button id="ack" class="btn">Sudah baca penuh</button>
+  </div>
+ </dialog>
+ <dialog id="publisher" aria-labelledby="compose-title">
+  <form class="news-scroll">
+   <h2 id="compose-title">Pengumuman baru</h2>
+   <label>Judul kegiatan<input required maxlength="110" name="headline" pattern=".*\S.*"></label>
+   <label>Kategori<select name="topic"></select></label>
+   <label>Nama admin penerbit<input required name="admin" maxlength="80" pattern=".*\S.*"></label>
+   <label>Guru pemberi informasi (opsional)<input name="teacher" maxlength="100"></label>
+   <label>Tanggal kegiatan<input required type="date" name="date" min="1000-01-01" max="9999-12-31"></label>
+   <div class="news-pair">
+    <label>Mulai (WITA)<input required type="time" name="start"></label>
+    <label>Selesai (WITA)<input required type="time" name="end"></label>
+   </div>
+   <label>Lokasi<input required name="place" maxlength="150" pattern=".*\S.*"></label>
+   <label>Pakaian<input required name="outfit" maxlength="150" pattern=".*\S.*"></label>
+   <label>Rincian kegiatan<textarea required name="body" rows="4" maxlength="4000"></textarea></label>
+   <p role="alert"></p>
+   <div class="news-pair"><button type="button" id="dismiss">Batal</button><button class="btn">Terbitkan</button></div>
+  </form>
+ </dialog>
+ <dialog id="news-login" aria-labelledby="sign-title">
+  <form class="news-scroll">
+   <h2 id="sign-title">Masuk sebagai siswa</h2>
+   <p>Pilih akun demo untuk membaca pengumuman lengkap. Admin dapat melihat waktu kamu membuka dan mengonfirmasi pengumuman.</p>
+   <label>Akun siswa<select required id="student-id"><option value="">Pilih akun demo</option></select></label>
+   <p role="alert"></p>
+   <div class="news-pair"><button type="button" id="cancel-login">Batal</button><button class="btn">Masuk</button></div>
+  </form>
+ </dialog>
+ <dialog id="news-report" aria-labelledby="report-title">
+  <div class="news-scroll">
+   <h2 id="report-title">Riwayat pembaca</h2>
+   <p id="report-name"></p>
+   <small>Waktu Indonesia Tengah (WITA) · Data demo</small>
+   <ul id="report-rows"></ul>
+   <form method="dialog"><button class="btn">Tutup</button></form>
+  </div>
+ </dialog>
+</template>
 <footer class="school-footer">
  <div class="contact">
   <div class="footer-brand"><img src="assets/logo-original.png" width="84" height="84" alt="" loading="lazy">
