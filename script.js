@@ -551,7 +551,7 @@ if (hero && window.gsap && window.ScrambleTextPlugin && window.SplitText) {
 
 // GSAP reveals each visible row once. Motion handles only the illustration.
 if (hero && window.gsap && window.Motion) {
-  const cards = [...document.querySelectorAll('.course, .story-link, .enroll-actions .btn')];
+  const cards = [...document.querySelectorAll('.course, .enroll-actions .btn')];
   const revealed = new WeakSet();
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
     const events = new AbortController();
@@ -566,7 +566,7 @@ if (hero && window.gsap && window.Motion) {
       gsap.from(visible,{opacity:0,y:16,duration:.6,stagger:.065,ease:'power3.out',clearProps:'opacity,transform'});
     },{threshold:.12});
     const animations = new Map();
-    const targets = [...document.querySelectorAll('.course, #prestasi figure, .story-link, .enroll-actions')];
+    const targets = [...document.querySelectorAll('.course, .enroll-actions')];
     targets.forEach(target=>{ if (!revealed.has(target)) observer.observe(target); });
     for (const card of cards) {
       const art = card.querySelector('svg, span') || card;
@@ -795,10 +795,7 @@ if (document.querySelector('.history') && window.gsap && window.ScrollTrigger) {
   });
 }
 
-const spaces = document.querySelector('.spaces');
-const spacesTrack = spaces?.querySelector('.spaces-track');
-const spacesBar = document.querySelector('.spaces-progress i');
-if (spaces && location.hash === '#fasilitas') {
+if (document.querySelector("#fasilitas .spaces") && location.hash === '#fasilitas') {
   window.addEventListener('pageshow', event => {
     if (event.persisted) return;
     requestAnimationFrame(() => {
@@ -808,7 +805,24 @@ if (spaces && location.hash === '#fasilitas') {
     });
   }, {once: true});
 }
-if (spacesTrack?.childElementCount > 1 && spacesBar && window.gsap) {
+for (const spaces of document.querySelectorAll('.spaces')) {
+  const spacesTrack = spaces.querySelector('.spaces-track');
+  const spacesBar = spaces.nextElementSibling?.querySelector('i');
+  if (!(spacesTrack?.childElementCount > 1) || !spacesBar) continue;
+  const panel = spaces.closest('.activity');
+  const link = panel?.querySelector('.story-link');
+  const write = panel && activityWriter(panel, link);
+  if (write) {
+    write(spacesTrack.firstElementChild, false);
+    spaces.addEventListener('scroll', () => {
+      if (spaces.classList.contains('is-playing')) return;
+      const left = spaces.getBoundingClientRect().left;
+      const current = [...spacesTrack.children].find(slide =>
+        Math.abs(slide.getBoundingClientRect().left - left) <= spaces.clientWidth / 2);
+      if (current) write(current, false);
+    });
+  }
+  if (!window.gsap) continue;
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const slides = [...spacesTrack.children];
     const count = slides.length;
@@ -828,6 +842,7 @@ if (spacesTrack?.childElementCount > 1 && spacesBar && window.gsap) {
     const wrap = gsap.utils.wrap(1, count + 1);
     function align() {
       index = wrap(index);
+      if (write && visible) write(slides[index - 1], true);
       gsap.set(spacesTrack, {x: -index * step()});
     }
     align();
@@ -855,9 +870,11 @@ if (spacesTrack?.childElementCount > 1 && spacesBar && window.gsap) {
       scaleX: 1, duration: 5, ease: 'none', paused: true,
       onComplete: () => goTo(index + 1)
     });
-    const sync = () => timer.paused(!visible || hovering || !!drag || !!movement || spaces.matches(':focus-visible'));
+    let linkHovered = false;
+    const sync = () => timer.paused(!visible || hovering || !!drag || !!movement || (link && (linkHovered || link.matches(':focus-visible'))) || spaces.matches(':focus-visible'));
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible && write) write(slides[wrap(index) - 1], true, true);
       sync();
     });
     observer.observe(spaces);
@@ -912,6 +929,12 @@ if (spacesTrack?.childElementCount > 1 && spacesBar && window.gsap) {
     for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
       spaces.addEventListener(event, finishDrag, options);
     }
+    for (const event of ['pointerenter','pointerleave','focus','blur']) {
+      link?.addEventListener(event, e => {
+        if (e.pointerType === 'mouse') linkHovered = event === 'pointerenter';
+        sync();
+      }, options);
+    }
     spaces.addEventListener('focus', sync, options);
     spaces.addEventListener('blur', sync, options);
     spaces.addEventListener('keydown', e => {
@@ -929,6 +952,56 @@ if (spacesTrack?.childElementCount > 1 && spacesBar && window.gsap) {
       after.remove();
       spacesTrack.style.removeProperty('transform');
       spaces.classList.remove('is-playing');
+      if (write) write(slides[0], false, true);
+    };
+  });
+}
+
+function activityWriter(panel, link) {
+  const firstUrl = link?.href;
+  let current, typing;
+  const fields = [...panel.querySelectorAll('h2,p')];
+  const original = fields.map(node => node.textContent);
+  const spans = fields.map(node => {
+    const span = document.createElement('span');
+    span.setAttribute('aria-hidden','true');
+    node.replaceChildren(span);
+    return span;
+  });
+  return function write(slide, animate, replay = false) {
+    if (slide === current && !replay) return;
+    current = slide;
+    typing?.kill();
+    const data = slide.dataset;
+    if (link) link.href = data.url || firstUrl;
+    if (animate) typing = gsap.timeline();
+    [data.title || original[0], data.copy || original[1]].forEach((text,i) => {
+      const span = spans[i];
+      fields[i].dataset.full = text;
+      fields[i].setAttribute('aria-label',text);
+      span.classList.remove('typing');
+      span.textContent = animate ? '' : text;
+      if (!animate) return;
+      const cursor = {n:0};
+      typing.to(cursor, {
+        n:text.length, duration:text.length * (i ? .024 : .045), ease:'none',
+        onStart: () => span.classList.add('typing'),
+        onUpdate: () => { span.textContent = text.slice(0,Math.floor(cursor.n)); },
+        onComplete: () => span.classList.remove('typing')
+      });
+    });
+  };
+}
+
+if (window.Lenis && window.gsap && window.ScrollTrigger) {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const lenis = new Lenis({lerp: .12, allowNestedScroll: true});
+    const tick = seconds => lenis.raf(seconds * 1000);
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(tick);
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
     };
   });
 }

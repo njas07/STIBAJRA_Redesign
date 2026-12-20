@@ -448,18 +448,42 @@ html:has(body.home) {--header-height:68px;scroll-padding-top:var(--header-height
 /* Cerita siswa dan penerimaan */
 .home {padding-bottom:0}
 
-.home .explore #prestasi {
- grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);
- grid-template-rows:1fr auto 1fr;column-gap:clamp(32px,6vw,88px);justify-items:start;
+html.lenis {scroll-behavior:auto!important}
+.home .explore #prestasi,.home .explore #prestasi-siswa {display:block;min-width:0;min-height:0;padding:0;background:var(--panel)}
+.activity {
+ min-width:0;display:grid;align-items:center;
+ grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px);
+ min-height:calc(100svh - var(--header-height));padding:32px max(var(--pad), (100% - 1216px)/2)
 }
-#prestasi :is(h2,p) {text-align:left}
-#prestasi h2 {align-self:end}
-#prestasi figure {grid-area:1/2/4/3;align-self:center}
-#prestasi img {display:block;width:100%;aspect-ratio:3/2;object-fit:contain;border-radius:18px}
-#prestasi figcaption {font-size:.875rem;color:var(--muted);margin-top:10px}
-#prestasi .story-link {width:fit-content;align-self:start;display:flex;gap:12px;align-items:center;min-height:48px;color:var(--gold);font-weight:500}
-.story-link span {font-size:1.35rem}
-.home .explore #ppdb {position:relative;isolation:isolate}
+.activity-copy {display:grid;gap:16px;align-content:center}
+.activity h2 {font:600 clamp(2rem,4vw,4rem)/1.1 system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.activity p {font-size:clamp(1rem,1.25vw,1.125rem);line-height:1.6;color:var(--muted)}
+.activity-copy [data-full] {display:grid}
+.activity-copy [data-full]::before,.activity-copy span {grid-area:1/1}
+.activity-copy [data-full]::before {content:attr(data-full);visibility:hidden}
+.activity-copy .typing::after {content:"";display:inline-block;width:2px;height:.88em;margin-right:-2px;background:var(--gold);animation:caret .75s steps(2) infinite}
+@keyframes caret {50% {opacity:0}}
+.activity-gallery {min-width:0;display:grid;gap:16px}
+.activity .spaces {margin:0}
+.activity .spaces img {aspect-ratio:3/2;filter:none}
+.activity .spaces figcaption {position:static;padding:10px 0 0;background:none;font-size:.875rem;color:var(--muted)}
+.activity .spaces figure {border-radius:0}
+@media(max-width:800px){
+ .activity {grid-template-columns:1fr;align-content:center;gap:24px;text-align:center;padding-block:32px 72px}
+ .activity-gallery {width:min(100%,560px);justify-self:center}
+ .activity-copy {gap:12px}
+}
+.home .explore #prestasi-siswa {background:var(--navy)}
+#prestasi-siswa .activity-gallery {width:66.6667%;justify-self:center}
+#prestasi-siswa .spaces img {aspect-ratio:1}
+@media(max-width:800px){
+ #prestasi-siswa .activity-gallery {max-width:calc(560px * 2 / 3)}
+}
+.story-link {justify-self:start;min-height:48px;padding:12px 24px;margin-top:8px}
+@media(max-width:800px){
+ .story-link {justify-self:center}
+}
+.home .explore #ppdb {background:var(--navy);position:relative;isolation:isolate}
 #ppdb::before {content:"";position:absolute;inset:0;z-index:-1;background:url(assets/contours.svg) center/100% 100% no-repeat;opacity:.52;transform:scaleY(-1);mask-image:linear-gradient(90deg,black,transparent 30% 70%,black)}
 .enroll-actions {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 32px;margin-top:16px}
 .enroll-actions a {display:inline-flex;align-items:center;min-height:48px;font-weight:500}
@@ -467,9 +491,6 @@ html:has(body.home) {--header-height:68px;scroll-padding-top:var(--header-height
 .enroll-actions a:last-child {text-decoration:underline;text-underline-offset:5px}
 .explore a:focus-visible {outline-color:var(--gold)}
 @media(max-width:740px){
- .home .explore #prestasi {grid-template-columns:1fr;grid-template-rows:auto;justify-items:center}
- #prestasi figure {grid-area:auto;margin-top:8px}
- #prestasi :is(h2,p,figcaption) {text-align:center}
  #ppdb::before {background-size:150% 100%;opacity:.26}
 }
 
