@@ -40,7 +40,7 @@
   <h1>Selamat pagi, Adi.</h1>
   <p>X PPLG · Rabu · Siapkan kegiatan belajarmu hari ini.</p>
  </section>
- <nav class="desktop row"><a href="#awal">Ringkasan</a><a href="#tugas">Tugas</a><a href="#absensi">Absensi</a><a href="#izin">Izin keluar</a><a href="#akun">Kartu &amp; reward</a><a href="#kalender">Kalender</a></nav>
+ <nav class="desktop row"><a href="#awal">Ringkasan</a><a href="#tugas">Tugas</a><a href="#absensi">Absensi</a><a href="#izin">Izin keluar</a><a href="#akun">Poin</a><a href="#kalender">Kalender</a></nav>
  <section id="sistem">
   <h2>Sistem Stibajra</h2>
   <div class="services">
@@ -53,7 +53,7 @@
  <div class="grid">
   <a class="card" href="#tugas"><h3>3 tugas belum selesai</h3>1 mendekati deadline · 2 menunggu pengerjaan</a>
   <button class="card" id="absensi" data-info="Sesi absensi belum dibuka oleh guru. Demo ini tidak mencatat kehadiran."><h3>Absensi hari ini</h3>Belum tercatat · sesi guru aktif diperlukan</button>
-  <a class="card" href="#akun"><h3>120 poin prestasi</h3>Riwayat poin dan katalog reward</a>
+  <a class="card" href="#akun"><h3>Poin siswa</h3>Lihat riwayat poin</a>
  </div>
  <div class="columns">
   <section id="tugas">
@@ -64,20 +64,8 @@
    <button class="card" hidden data-tags="Sudah Dinilai" data-info="Nilai contoh 90/100. Struktur tabel sudah tepat."><h3>Normalisasi data</h3>Basis Data · Guru contoh · Nilai 90</button>
    <details data-tags=""><summary>1 tugas lainnya</summary><article><h3>Laporan praktikum</h3>Basis Data · Guru contoh · 5 hari lagi<br>Susun laporan hasil praktikum SQL.</article></details>
   </section>
-  <article id="izin">
-   <h3>Izin keluar sekolah</h3>
-   <p>Alasan · Tujuan · Estimasi jam kembali<br>1 Guru Piket → 2 Kesiswaan → Surat digital<br>QR baru tersedia setelah persetujuan akhir.</p>
-   <button class="btn" id="apply">Ajukan izin</button>
-   <strong id="status" aria-live="polite">Status contoh — menunggu Kesiswaan</strong>
-   <button class="btn" data-info="Simulasi saja. Setelah izin disetujui dan keberangkatan tercatat, sistem sekolah akan meminta lokasi satu kali saat kamu kembali.">Sudah Kembali</button>
-   <p class="note">GPS diambil satu kali setelah tombol ditekan.<br>Di luar area / akurasi rendah → verifikasi petugas.</p>
-  </article>
-  <article id="akun">
-   <h3>Kartu pelajar digital</h3>
-   <p>Adi Pratama · X PPLG · NIS ••••0421<br>120 poin · <button data-info="Contoh reward sekolah berupa voucher kantin, merchandise, atau prioritas akses lab.">Tukar reward</button> · <button data-info="+120 poin prestasi kelas. Belum ada penukaran.">Riwayat transaksi</button></p>
-   <button class="btn" data-info="QR hanya tersedia sesudah verifikasi akun di server sekolah. Demo ini tidak menerbitkan QR.">Tampilkan QR kartu</button>
-   <p class="note">QR kartu dan QR izin memiliki fungsi dan token berbeda.</p>
-  </article>
+  <article id="izin"><h3>Izin keluar sekolah</h3><a class="btn" href="kesiswaan.html#izin">Surat izin dan absen kembali</a></article>
+  <article id="akun"><h3>Poin siswa</h3><a class="btn" href="kesiswaan.html#poin">Lihat riwayat poin</a></article>
   <section class="card" id="kalender"><h3>Agenda sekolah</h3><a href="kalender.html">Kalender Akademik &rarr;</a><a href="pengumuman.html">Pengumuman &rarr;</a></section>
  </div>
 </main>
@@ -85,12 +73,7 @@
 <dialog aria-labelledby="modalTitle">
  <form method="dialog">
   <h3 id="modalTitle"></h3><p id="message"></p>
-  <fieldset hidden disabled>
-   <label>Alasan<input required maxlength="120"></label>
-   <label>Tujuan<input required maxlength="80"></label>
-   <label>Perkiraan kembali (WITA)<input type="time" required></label>
-  </fieldset>
-  <div class="row"><button class="btn" value="send">Simulasikan</button><button value="close" formnovalidate>Tutup</button></div>
+  <div class="row"><button value="close" formnovalidate>Tutup</button></div>
  </form>
 </dialog>
 </body>

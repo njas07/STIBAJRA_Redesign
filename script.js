@@ -375,11 +375,10 @@ document.querySelectorAll('.filters').forEach(group => {
 // Simulasi lokal tanpa penyimpanan data siswa.
 const modal = $('#modalTitle')?.closest('dialog');
 if (modal) {
-  function show(title, message, apply = false) {
+  function show(title, message) {
     $('#modalTitle').textContent = title;
     $('#message').textContent = message;
-    $('fieldset').hidden = $('fieldset').disabled = !apply;
-    $('[value=send]').hidden = !apply;
+
     modal.returnValue = '';
     modal.showModal();
   }
@@ -387,10 +386,7 @@ if (modal) {
     el.onclick = () => show(el.querySelector('h3')?.textContent || el.textContent, el.dataset.info);
   });
   $('#apply').onclick = () => show('Ajukan izin', 'Gunakan data fiktif. Formulir ini hanya simulasi.', true);
-  modal.onclose = () => {
-    if (modal.returnValue === 'send') $('#status').textContent = 'Status contoh — menunggu Guru Piket';
-    $('form').reset();
-  };
+
 }
 
 // Animasi GSAP lokal. Konten tetap terlihat tanpa GSAP.

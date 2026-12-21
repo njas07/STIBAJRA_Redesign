@@ -1,0 +1,42 @@
+main{overflow-wrap:anywhere}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,32px);margin:24px 0;max-width:800px}
+fieldset{border:0;min-width:0}
+label{display:block;font-size:14px;font-weight:600;min-width:0}
+select{width:100%;padding:12px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--field-line);border-radius:10px;margin:6px 0 18px}
+input{font-size:16px;min-width:0;max-width:100%;font-weight:400}
+[data-theme=dark] main{color-scheme:dark}
+#lookup,.letterhead{display:flex;align-items:center;gap:16px}
+#lookup{margin-top:24px;align-items:end}
+#lookup input{margin-bottom:0}
+#lookup button{flex-shrink:0;min-height:48px}
+#record>*{min-width:0}
+#total{display:block;font-size:32px;margin:12px 0 24px}
+#apply h2{margin-bottom:20px}
+.tools h1{margin-right:auto}
+.letterhead{border-bottom:2px solid var(--line);padding-bottom:16px;font-size:14px}
+.letterhead img{background:white;border-radius:8px}
+.state{font-weight:600;color:var(--ink);margin:16px 0}
+dl,.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+dl{grid-template-columns:150px 1fr}
+dt{color:var(--muted)}
+.signatures{border-top:1px solid var(--line);padding-top:20px;margin:24px 0;text-align:center}
+canvas{display:block;width:100%;height:auto;background:white;border:1px solid var(--field-line);border-radius:10px;touch-action:none;cursor:crosshair}
+.signatures canvas{margin:8px auto;max-width:220px;pointer-events:none}
+dialog{width:min(540px,94%);max-height:94dvh;overflow:auto}
+button:disabled{opacity:.6;cursor:wait}
+@media(max-width:660px){
+.columns,.pair:not(.signatures),dl{grid-template-columns:100%;gap:4px}
+dt{margin-top:8px}
+.signatures{gap:8px;font-size:13px}
+#lookup{gap:8px}
+#lookup button{padding:0 10px}
+}
+@media print{
+body,html,main.wrap,.letter{background:white!important;color:black!important;--muted:#333;--line:#bbb;color-scheme:light!important}
+header,nav,.identity,.tools,#hint,form,#status,.actions,.letter:not(.print){display:none!important}
+main.wrap,.letter{width:100%;margin:0;padding:0;border:none}
+}
+fieldset{margin:0;padding:0}
+.sheet input[type=datetime-local]{appearance:none;min-height:48px}
+
+#buat h2,#found p{margin-bottom:16px}#found{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}#issued output{display:block;font:600 clamp(16px,4vw,22px) monospace;user-select:all;overflow-wrap:anywhere}

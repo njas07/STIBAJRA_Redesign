@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kesiswaan | SMK TI Bali Global Jimbaran</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('stibajra-theme')||'light'}catch{}</script>
+<link rel="stylesheet" href="login.css">
+<link rel="stylesheet" href="admin.css"><script defer src="portal-theme.js"></script><script defer src="kesiswaan.js"></script><script src="portal.js"></script><link rel="stylesheet" href="kesiswaan.css"></head>
+<body><header><div class="wrap"><a id="slot" href="index.html"><img alt="STIBAJRA" width="64" src="assets/login-color.png"></a>
+<strong>Kesiswaan</strong><button id="theme" aria-label="Mode gelap">
+   <span aria-hidden="true" class="knob">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+     <g class="sun"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+     <path class="moon" d="M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2"/>
+    </svg>
+   </span>
+  </button><button id="exit">Keluar</button></div></header>
+<main class="wrap" hidden>
+<div class="identity"></div>
+
+<nav aria-label="Kesiswaan"><a id="back" href="admin.html" hidden>Portal admin</a><a href="#poin" hidden>Poin siswa</a><a href="#izin">Surat izin</a><a href="#buat" hidden>Akun sekolah</a><a id="student" href="dashboard.html" hidden>Dashboard siswa</a></nav>
+<section id="poin" hidden>
+<h1>Poin siswa</h1>
+<form id="lookup" hidden><label>NISN pada kartu pelajar<input required inputmode="numeric" name="nisn" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit NISN"></label><button class="gold">Cari siswa</button></form>
+<div class="columns" hidden id="record"><div><h2 id="person"></h2><p id="detail"></p><strong id="total"></strong>
+<form id="award" hidden><label>Jumlah poin<input type="number" name="amount" min="1" max="9999" required></label><label>Alasan<input name="reason" required maxlength="255" placeholder="Misalnya, juara lomba desain"></label><button class="gold">Tambahkan poin</button></form></div>
+<div><h2>Riwayat poin</h2><div id="ledger"></div></div></div></section>
+<section id="buat" hidden><h1>Akun sekolah</h1>
+<div class="sheet">
+<h2>Cari akun siswa</h2>
+<form id="findStudent"><label>NISN pada kartu pelajar<input name="nisn" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit NISN"></label><button>Cari akun</button></form>
+<div id="found" hidden><h3></h3><p></p><button class="gold" id="issue">Buat kode reset</button></div>
+</div>
+<form id="account" class="sheet">
+<h2>Aktivasi siswa dan akun petugas</h2>
+<label>Peran<select name="role"><option>Siswa</option><option>Waka Kesiswaan</option><option>Guru Piket</option></select></label>
+<fieldset><label>Nama lengkap<input name="full_name" required maxlength="100"></label><label>Kelas<input name="class_name" required maxlength="40" placeholder="X PPLG"></label><label>NISN sekaligus nama pengguna<input name="nisn" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit sesuai kartu"></label></fieldset>
+<label hidden>Nama pengguna petugas<input name="name" disabled required pattern="[A-Za-z0-9_.\-]{3,32}" placeholder="nama.petugas" autocomplete="off"></label>
+<label hidden>Sandi awal<input disabled required name="password" type="password" minlength="12" maxlength="72" placeholder="Minimal 12 karakter" autocomplete="new-password"></label>
+<button class="gold">Buat kode aktivasi</button></form></section>
+<section id="izin" hidden><div class="tools"><h1>Surat izin</h1><button id="refresh">Perbarui</button></div>
+<p id="hint"></p>
+<form id="apply" class="sheet" hidden><h2>Ajukan izin keluar</h2>
+<label>Alasan dan tujuan<input name="reason" maxlength="255" required></label>
+<div class="pair"><label>Keluar (WITA)<input name="depart" type="datetime-local" required></label><label>Rencana kembali (WITA)<input name="expected" type="datetime-local" required></label></div>
+<button class="gold">Kirim pengajuan</button></form>
+<div id="letters"></div><div class="tools"><button id="prev" hidden>Sebelumnya</button><button id="next" hidden>Berikutnya</button></div></section>
+</main>
+<p role="status" id="status"></p>
+<template id="letter"><div class="sheet letter">
+<div class="letterhead"><img width="56" src="assets/login-color.png" alt=""><div><h2>Surat izin keluar / masuk</h2>SMK TI Bali Global Jimbaran</div></div>
+<p class="state"></p><dl></dl><div class="pair signatures"></div><div class="actions"></div></div></template>
+<dialog aria-labelledby="signTitle"><h2 id="signTitle"></h2><p></p><canvas width="600" height="200" aria-label="Gambar tanda tangan"></canvas>
+<p id="feedback" role="status"></p><div class="actions"><button id="cancel">Batal</button><button id="clear">Ulangi</button><button id="sign" class="gold">Tanda tangani</button></div></dialog>
+<dialog id="issued" aria-labelledby="issuedTitle"><h2 id="issuedTitle"></h2><p></p><output></output><p>Berikan secara pribadi kepada siswa yang bersangkutan. Kode hanya tampil sekali.</p><button class="gold">Selesai</button></dialog></body></html>

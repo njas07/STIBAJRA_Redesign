@@ -6,7 +6,7 @@
 <title>Admin | SMK TI Bali Global Jimbaran</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('stibajra-theme')||'light'}catch{}</script>
 <link rel="stylesheet" href="login.css">
-<link rel="stylesheet" href="admin.css"><script defer src="admin.js"></script><script src="portal.js"></script></head>
+<link rel="stylesheet" href="admin.css"><script defer src="portal-theme.js"></script><script defer src="admin.js"></script><script src="portal.js"></script></head>
 <body><header><div class="wrap"><a id="slot" href="index.html"><img alt="STIBAJRA" width="64" src="assets/login-color.png"></a>
 <strong>Portal admin</strong><button id="theme" aria-label="Mode gelap">
    <span aria-hidden="true" class="knob">
@@ -18,12 +18,12 @@
   </button><button id="exit">Keluar</button></div></header>
 <main class="wrap" hidden>
 <div class="identity"></div>
-<nav aria-label="Kelola sekolah"><a href="#news">Pengumuman</a><a href="#agenda">Kalender</a><a href="#ip">Blokir IP</a><a href="#akun" hidden>Akun admin</a></nav>
+<nav aria-label="Kelola sekolah"><a href="#news">Pengumuman</a><a href="#agenda">Kalender</a><a href="kesiswaan.html#poin">Poin siswa</a><a href="kesiswaan.html#izin">Surat izin</a><a href="#ip">Blokir IP</a><a href="#akun" hidden>Akun admin</a></nav>
 <section id="ip"><h1>Blokir IP</h1><p>Pantau akses yang diblokir dan tinjau riwayat pembukaan blokir.</p>
 <div class="tabs"><button id="active">Aktif</button><button id="history">Riwayat</button></div>
 <div id="rows"></div></section>
 <section id="akun" hidden><h1>Buat akun admin</h1><p>Admin dapat meninjau dan membuka blokir IP. Hanya Super Admin yang dapat membuat akun.</p>
-<div class="columns"><form><label>Nama pengguna<input name="username" pattern="[A-Za-z0-9_.\-]{3,32}" placeholder="Contoh admin.sekolah" required autocomplete="off"></label>
+<a id="school-accounts" href="kesiswaan.html#buat">Aktivasi siswa, reset sandi, dan akun petugas</a><div class="columns"><form><label>Nama pengguna<input name="username" pattern="[A-Za-z0-9_.\-]{3,32}" placeholder="Contoh admin.sekolah" required autocomplete="off"></label>
 <label>Sandi<input name="password" type="password" minlength="12" placeholder="Minimal 12 karakter" required autocomplete="new-password"></label>
 <button class="gold">Buat akun</button></form><div><h2>Akun terdaftar</h2><div id="users"></div></div></div></section>
 <section id="news" hidden><h1>Pengumuman</h1><div class="tools"><button class="gold" id="newPost">Buat pengumuman</button><a href="pengumuman.html">Lihat halaman siswa</a><input id="searchNews" type="search" aria-label="Cari pengumuman" placeholder="Cari judul, kategori, atau guru"></div><div id="posts"></div></section><section id="agenda" hidden>

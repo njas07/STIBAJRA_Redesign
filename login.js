@@ -141,11 +141,27 @@ async function switchMode(mode) {
   heading.focus({preventScroll:true})
 }
 document.querySelectorAll('[data-switch]').forEach(btn => btn.onclick = () => switchMode(btn.dataset.switch))
-get('.register').onsubmit = event => {
+async function submitAccess(event,action,fields,note){
   event.preventDefault()
-  event.target.reset()
-  get('.login small').textContent = 'Simulasi selesai. Ketik demo-01 untuk masuk.'
-  switchMode('login')
+  const form=event.target, button=form.querySelector('.btn')
+  button.disabled=true
+  try{
+    await requestPortal(action,fields)
+    form.reset()
+    get('#account').value=fields.nisn
+    get('#login-password').value=''
+    return true
+  }catch(error){
+    note.textContent=error.message==='429'?'Tunggu satu menit sebelum mencoba lagi.':error.message==='409'?'Akun sudah ada. Hubungi sekolah.':'Periksa NISN, kode, dan sandi atau minta kode baru.'
+    return false
+  }finally{button.disabled=false}
+}
+get('.register').onsubmit=async event=>{
+  const ok=await submitAccess(event,'register',{nisn:nisn.value,code:get('#activation').value.trim(),email:get('#email').value,password:get('#register-password').value},get('.register small'))
+  if(ok){
+    get('.login small').textContent='Akun aktif. Masuk dengan NISN dan sandimu.'
+    switchMode('login')
+  }
 }
 if(preview){
   const form=get('.login')
@@ -181,49 +197,37 @@ get('.login').onsubmit = async event => {
   try{
     const user=await requestPortal('login',{name,password:get('#login-password').value})
     sessionStorage.removeItem('stibajra.demo.student')
+    if(['Guru Piket','Waka Kesiswaan'].includes(user.role))return location.replace('kesiswaan.html#izin')
     if(user.role!=='Siswa')return location.replace('admin.html')
     sessionStorage.setItem('stibajra.demo.student',user.name)
-    location.replace(from==='pengumuman'?back:'dashboard.html')
+    location.replace(from==='pengumuman'?back:'kesiswaan.html#izin')
   }catch(error){
     note.textContent=error.message==='429'?'Akses dibatasi sementara. Coba lagi nanti.':'Gagal masuk. Periksa akun dan koneksi.'
   }finally{submit.disabled=false}
 }
 const recovery = get('#recovery')
-const stages = {
-  'request-link': 'Lupa sandi?',
-  inbox: 'Periksa email',
-  'new-password': 'Atur ulang sandi',
-  complete: 'Sandi cocok'
-}
-function showStage(stage) {
-  for (const id of Object.keys(stages)) get('#'+id).hidden = id !== stage
-  const heading = get('#recovery-title')
-  heading.textContent = stages[stage]
-  heading.focus()
-}
-get('.login .forgot').onclick = () => {
-  setPasswordVisibility(get('.login .reveal'), false)
+get('.login .forgot').onclick=()=>{
+  setPasswordVisibility(get('.login .reveal'),false)
+  get('#recovery-title').textContent='Atur ulang sandi'
+  get('#instructions').textContent='Tunjukkan kartu pelajar kepada Super Admin untuk meminta kode reset.'
+  get('#new-password').hidden=get('#instructions').hidden=false
+  get('#complete').hidden=true
   recovery.showModal()
-  showStage('request-link')
 }
-get('#request-link').onsubmit = event => {
-  event.preventDefault()
-  get('#reset-email').value = get('#recovery-email').value
-  showStage('inbox')
-}
-get('#inbox .btn').onclick = () => showStage('new-password')
-get('#inbox .forgot').onclick = () => showStage('request-link')
 const repeatSecret = get('#repeat-secret')
 get('#new-password').oninput = () => {
   repeatSecret.setCustomValidity(repeatSecret.value === get('#new-secret').value ? '' : 'Kedua sandi harus sama.')
 }
-get('#new-password').onsubmit = event => {
-  event.preventDefault()
-  event.target.reset()
-  showStage('complete')
+get('#new-password').onsubmit=async event=>{
+  const ok=await submitAccess(event,'reset',{nisn:get('#reset-id').value,code:get('#reset-code').value.trim(),password:get('#new-secret').value},get('#instructions'))
+  if(ok){
+    get('#new-password').hidden=get('#instructions').hidden=true
+    get('#complete').hidden=false
+  }
 }
 get('.return-login').onclick = () => recovery.close()
 recovery.onclose = () => {
+  recovery.querySelectorAll('.reveal').forEach(btn=>setPasswordVisibility(btn,false))
   recovery.querySelectorAll('form').forEach(form => form.reset())
   repeatSecret.setCustomValidity('')
 }

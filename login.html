@@ -27,7 +27,7 @@
    <small role="status">Masuk dengan akun siswa atau admin</small>
    <div class="entry">
     <label for="account">Nama pengguna</label>
-    <input id="account" class="field" required autocomplete="username" placeholder="Nama pengguna">
+    <input id="account" class="field" required autocomplete="username" placeholder="Nama pengguna atau NISN">
    </div>
    <div class="entry">
     <label for="login-password">Sandi</label>
@@ -40,10 +40,10 @@
   </form>
   <form class="form register" inert>
    <h2>Daftar</h2>
-   <small>Simulasi saja. Gunakan data contoh.</small>
+   <small>Gunakan kode aktivasi dari sekolah.</small>
    <div class="entry">
-    <label for="student-name">Nama siswa</label>
-    <input class="field" id="student-name" placeholder="Nama siswa" required>
+    <label for="activation">Kode aktivasi</label>
+    <input class="field" id="activation" placeholder="Kode dari sekolah" autocomplete="one-time-code" minlength="20" maxlength="20" required>
     <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>
    </div>
    <div class="entry">
@@ -53,43 +53,34 @@
    </div>
    <div class="entry">
     <label for="email">Email</label>
-    <input class="field" id="email" type="email" placeholder="Email contoh" required>
+    <input class="field" id="email" type="email" placeholder="nama@contoh.id" required>
     <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
    </div>
    <div class="entry">
     <label for="register-password">Sandi</label>
-    <input class="field" id="register-password" type="password" placeholder="Sandi contoh" autocomplete="new-password" required>
+    <input class="field" id="register-password" type="password" minlength="12" maxlength="72" placeholder="Minimal 12 karakter" autocomplete="new-password" required>
     <button class="reveal" type="button" aria-controls="register-password" aria-label="Tampilkan sandi"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
    </div>
-   <button class="btn">Coba daftar</button>
+   <button class="btn">Daftar</button>
    <div class="switch">Sudah punya akun?<button type="button" data-switch="login">Masuk</button></div>
   </form>
  </div>
 </main>
 <dialog id="recovery" aria-labelledby="recovery-title">
  <h2 id="recovery-title" tabindex="-1"></h2>
- <p>Simulasi tanpa email sungguhan. Gunakan data contoh.</p>
- <form id="request-link">
-  <div class="entry"><label for="recovery-email">Email akun siswa</label>
-  <input class="field" id="recovery-email" type="email" autocomplete="email" placeholder="nama@contoh.id" required maxlength="254"></div>
-  <button class="btn">Kirim tautan reset</button>
- </form>
- <div id="inbox" hidden>
-  <p>Jika email terdaftar, tautan akan dikirim ke kotak masuk. Periksa juga folder spam.</p>
-  <button class="btn" type="button">Buka tautan simulasi</button>
-  <button type="button" class="forgot">Ganti email</button>
- </div>
- <form id="new-password" hidden>
-  <div class="entry"><label for="reset-email">Email</label><input class="field" id="reset-email" readonly></div>
+ <p id="instructions">Minta kode reset kepada Super Admin dengan menunjukkan kartu pelajar.</p>
+ <form id="new-password">
+  <div class="entry"><label for="reset-id">NISN</label><input class="field" id="reset-id" required inputmode="numeric" pattern="[0-9]{10}"></div>
+  <div class="entry"><label for="reset-code">Kode reset</label><input class="field" id="reset-code" required autocomplete="one-time-code" minlength="20" maxlength="20"></div>
   <div class="entry"><label for="new-secret">Sandi baru (minimal 12 karakter)</label>
-<input class="field" type="password" id="new-secret" autocomplete="new-password" minlength="12" maxlength="128" required>
+<input class="field" type="password" id="new-secret" autocomplete="new-password" minlength="12" maxlength="72" required>
 <button class="reveal" type="button" aria-controls="new-secret" aria-label="Tampilkan sandi"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></div>
   <div class="entry"><label for="repeat-secret">Konfirmasi sandi baru</label>
-<input class="field" type="password" id="repeat-secret" autocomplete="new-password" minlength="12" maxlength="128" required>
+<input class="field" type="password" id="repeat-secret" autocomplete="new-password" minlength="12" maxlength="72" required>
 <button class="reveal" type="button" aria-controls="repeat-secret" aria-label="Tampilkan sandi"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button></div>
   <button class="btn">Atur ulang sandi</button>
  </form>
- <p id="complete" hidden>Simulasi selesai. Sandi akun asli tidak berubah.</p>
+ <p id="complete" hidden>Sandi berhasil diperbarui. Silakan masuk kembali.</p>
  <button class="return-login" type="button">Kembali ke Masuk</button>
 </dialog>
 <div class="loader" id="loader"></div>
