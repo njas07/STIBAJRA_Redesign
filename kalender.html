@@ -13,6 +13,7 @@
 <script defer src="libur.js"></script>
 <script defer src="bali.js"></script>
 <script defer src="glass-filter.js"></script>
+<script defer src="portal.js"></script>
 <script defer src="kalender.js"></script>
 </head>
 <body class="home calendar">
@@ -67,7 +68,7 @@
  </div>
  <p class="cal-note" id="holiday-info"></p>
  <p class="cal-note" id="notice"></p>
- <noscript>Aktifkan JavaScript untuk melihat kalender.</noscript>
+ <p id="sync-error" role="status" hidden>Agenda sekolah belum tersinkron. Periksa koneksi.</p><noscript>Aktifkan JavaScript untuk melihat kalender.</noscript>
 </main>
 <template id="editor">
  <dialog id="event-box" aria-labelledby="edit-heading">

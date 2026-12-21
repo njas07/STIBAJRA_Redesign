@@ -18,7 +18,7 @@
   </button><button id="exit">Keluar</button></div></header>
 <main class="wrap" hidden>
 <div class="identity"></div>
-<nav><a href="#ip">Blokir IP</a><a href="#news">Pengumuman</a><a href="#akun" hidden>Buat akun admin</a></nav>
+<nav aria-label="Kelola sekolah"><a href="#news">Pengumuman</a><a href="#agenda">Kalender</a><a href="#ip">Blokir IP</a><a href="#akun" hidden>Akun admin</a></nav>
 <section id="ip"><h1>Blokir IP</h1><p>Pantau akses yang diblokir dan tinjau riwayat pembukaan blokir.</p>
 <div class="tabs"><button id="active">Aktif</button><button id="history">Riwayat</button></div>
 <div id="rows"></div></section>
@@ -26,7 +26,10 @@
 <div class="columns"><form><label>Nama pengguna<input name="username" pattern="[A-Za-z0-9_.\-]{3,32}" placeholder="Contoh admin.sekolah" required autocomplete="off"></label>
 <label>Sandi<input name="password" type="password" minlength="12" placeholder="Minimal 12 karakter" required autocomplete="new-password"></label>
 <button class="gold">Buat akun</button></form><div><h2>Akun terdaftar</h2><div id="users"></div></div></div></section>
-<section id="news" hidden><h1>Pengumuman</h1><div class="tools"><button class="gold" id="newPost">Buat pengumuman</button><a href="pengumuman.html">Lihat halaman siswa</a></div><div id="posts"></div></section></main><p id="status" role="status"></p>
+<section id="news" hidden><h1>Pengumuman</h1><div class="tools"><button class="gold" id="newPost">Buat pengumuman</button><a href="pengumuman.html">Lihat halaman siswa</a><input id="searchNews" type="search" aria-label="Cari pengumuman" placeholder="Cari judul, kategori, atau guru"></div><div id="posts"></div></section><section id="agenda" hidden>
+<h1>Kalender sekolah</h1>
+<div class="tools"><button class="gold" id="addAgenda">Tambah agenda</button><a href="kalender.html">Lihat kalender siswa</a></div>
+<div id="events"></div></section></main><p id="status" role="status"></p>
 <dialog><h2>Buka blokir IP?</h2><p></p><div><button id="cancel">Batal</button> <button class="gold" id="confirm">Buka blokir</button></div></dialog><dialog id="publisher" aria-labelledby="compose-title">
   <form class="news-scroll">
    <h2 id="compose-title">Pengumuman baru</h2>
@@ -44,4 +47,21 @@
    <p role="alert"></p>
    <div class="news-pair"><button type="button" id="dismiss">Batal</button><button class="gold">Terbitkan</button></div>
   </form>
- </dialog><dialog id="readers"><button onclick="this.parentElement.close()">Tutup</button><h2></h2><div></div></dialog></body></html>
+ </dialog><dialog id="readers"><button onclick="this.parentElement.close()">Tutup</button><h2></h2><div></div></dialog><dialog id="event-box" aria-labelledby="edit-heading">
+  <form>
+   <h2 id="edit-heading"></h2>
+   <label>Judul<input name="title" required maxlength="100" pattern=".*\S.*" autofocus></label>
+   <div class="news-pair">
+    <label>Tanggal<input type="date" name="date" required min="1000-01-01" max="9999-12-31"></label>
+    <label id="type-label">Kalender<select name="kind"><option value="academic">Akademik</option><option value="bali">Bali</option></select></label>
+   </div>
+   <div class="news-pair">
+    <label>Mulai (WITA)<input type="time" name="start" required></label>
+    <label>Selesai (opsional)<input type="time" name="end"></label>
+   </div>
+   <div class="news-pair event-place"><label>Lokasi<input name="place" maxlength="120"></label><label>Warna<input name="color" type="color"></label></div>
+   <label>Catatan<textarea name="notes" rows="3" maxlength="600"></textarea></label>
+   <p role="alert"></p>
+   <div class="news-pair"><button type="button" id="cancel-edit">Batal</button><button class="gold">Simpan</button></div>
+  </form>
+ </dialog></body></html>

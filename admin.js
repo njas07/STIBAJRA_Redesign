@@ -57,6 +57,7 @@ function notify(message){
   clearTimeout(timer)
   timer=setTimeout(()=>$('#status').textContent='',4000)
 }
+let lastUpdate=0
 async function api(action,fields={}){
   if(!portalReady&&!preview){location.replace('login.html');return}
   try{
@@ -66,7 +67,10 @@ async function api(action,fields={}){
       notify(response.status===409?(action==='create'?'Nama pengguna sudah dipakai.':'Blokir sudah berakhir.'):response.status===422?'Periksa nama pengguna dan panjang sandi.':'Permintaan ditolak.')
       return
     }
-    data=await response.json()
+    const next=await response.json()
+    if(action==='list'&&data&&!$('main').hidden&&JSON.stringify(data)===JSON.stringify(next)&&!data.blocks.some(x=>!x.released&&x.untilTime&&x.untilTime<=Date.now()&&x.untilTime>lastUpdate))return true
+    lastUpdate=Date.now()
+    data=next
     render()
     return true
   }catch{notify('Server lokal tidak tersedia.')}
@@ -86,12 +90,22 @@ function render(){
   $('main').hidden=false
   $('.identity').textContent=data.user.name+' · '+data.user.role
   $('#akun').hidden=!accounts
-  const news=location.hash==='#news'
-  $('#ip').hidden=accounts||news
+  if(preview&&accounts){
+    $('#akun p').textContent='Simulasi pembuatan akun. Nama hanya tersimpan di tab ini dan tidak bisa digunakan untuk masuk.'
+    const password=$('#akun input[type=password]')
+    password.disabled=true
+    password.closest('label').hidden=true
+  }
+  const agenda=location.hash==='#agenda'
+  const news=!accounts&&!agenda&&location.hash!=='#ip'
+  $('#agenda').hidden=!agenda
+  if(agenda)renderAgenda()
+  $('#ip').hidden=accounts||news||agenda
   $('#news').hidden=!news
   if(news)renderNews()
   $('a[href="#akun"]').hidden=!data.admins
-  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash===(accounts?'#akun':news?'#news':'#ip')))
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash===(accounts?'#akun':agenda?'#agenda':news?'#news':'#ip')))
+  if(news||agenda)return
   $('#users').replaceChildren()
   for(const user of data.admins||[]){
     const line=element('div','')
@@ -99,7 +113,7 @@ function render(){
     line.append(element('b',user.name),element('small',user.role))
     $('#users').append(line)
   }
-  if(news||accounts)return
+  if(accounts)return
   const rows=$('#rows')
   rows.replaceChildren()
   let count=0
@@ -138,15 +152,24 @@ $('#history').onclick=()=>{historyMode=true;render()}
 $('form').onsubmit=async e=>{
   e.preventDefault()
   const form=e.target
-  if(await api('create',{name:form.elements.username.value,password:form.elements.password.value})){
+  if(await api('create',{name:form.elements.username.value,password:preview?undefined:form.elements.password.value})){
     form.reset()
-    notify('Akun admin berhasil dibuat.')
+    notify(preview?'Nama ditambahkan ke simulasi.':'Akun admin berhasil dibuat.')
   }
 }
 addEventListener('hashchange',render)
 addEventListener('pageshow',()=>api('list'))
 addEventListener('pagehide',()=>$('main').hidden=true)
-setInterval(()=>{if(!document.hidden&&!modal.open)api('list')},5000)
+if(!preview){
+  let polling=false
+  async function refresh(){
+    if(document.hidden||polling||document.querySelector('dialog[open]:not(#readers)'))return
+    polling=true
+    try{await api('list')}finally{polling=false}
+  }
+  document.addEventListener('visibilitychange',refresh)
+  setInterval(refresh,10000)
+}
 
 const editor=$('#publisher'), postForm=editor.querySelector('form'), readers=$('#readers')
 let editing,reportId
@@ -196,12 +219,16 @@ function report(item){
 function renderNews(){
   const list=$('#posts')
   if(readers.open)report(data.news.find(x=>x.id===reportId))
-  const key=JSON.stringify(data.news)
+  const term=$('#searchNews').value.trim().toLowerCase()
+  const key=term+JSON.stringify(data.news)
   if(list.snapshot===key)return
   list.snapshot=key
   list.replaceChildren()
-  if(!data.news.length)list.append(element('p','Belum ada pengumuman.'))
-  for(const item of data.news){
+  $('#searchNews').hidden=!data.news.length
+  if(!data.news.length)list.append(element('p','Belum ada pengumuman. Pilih “Buat pengumuman” untuk menerbitkan informasi pertama.'))
+  const matches=data.news.filter(x=>[x.headline,x.topic,x.teacher].some(v=>v?.toLowerCase().includes(term)))
+  if(!matches.length&&data.news.length)list.append(element('p','Tidak ditemukan. Coba judul atau kategori lain.'))
+  for(const item of matches){
     const row=element('article',''),info=element('div',''),actions=element('div','')
     info.append(element('small',item.topic+' · '+item.date+' · '+item.start+'–'+item.end+' WITA'),element('b',item.headline),element('small','Admin '+item.admin+' · '+item.logs.length+' membuka · '+item.logs.filter(x=>x.confirmed).length+' membaca penuh'))
     actions.className='actions'
@@ -217,6 +244,65 @@ function renderNews(){
       }catch{notify('Gagal menghapus. Periksa versi terbaru.')}
     }
     actions.append(view,edit,remove)
+    row.append(info,actions)
+    list.append(row)
+  }
+}
+
+$('#searchNews').oninput=renderNews
+const agendaBox=$('#event-box')
+const agendaForm=agendaBox.querySelector('form')
+let chosenEvent
+function editAgenda(item){
+  chosenEvent=item
+  agendaForm.reset()
+  $('#edit-heading').textContent=item?'Edit agenda':'Tambah agenda'
+  agendaBox.querySelector('[role=alert]').textContent=''
+  const defaults={date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Makassar'}).format(new Date()),start:'08:00',color:'#5689e8'}
+  for(const field of agendaForm.elements){
+    if(field.name)field.value=(item||defaults)[field.name]??field.value
+  }
+  agendaBox.showModal()
+}
+$('#addAgenda').onclick=()=>editAgenda(null)
+$('#cancel-edit').onclick=()=>agendaBox.close()
+agendaForm.onsubmit=async event=>{
+  event.preventDefault()
+  const item=Object.fromEntries(new FormData(agendaForm))
+  const alert=agendaBox.querySelector('[role=alert]')
+  if(item.end&&item.end<=item.start){alert.textContent='Jam selesai harus setelah jam mulai.';return}
+  const button=agendaBox.querySelector('.gold')
+  button.disabled=true
+  try{
+    await requestPortal('event-save',{item,id:chosenEvent?.id,revision:chosenEvent?.revision})
+    agendaBox.close()
+    if(await api('list'))notify('Agenda tersimpan.')
+  }catch(error){
+    alert.textContent=error.message==='409'?'Agenda sudah berubah. Buka ulang agenda.':'Periksa isian dan koneksi lalu coba lagi.'
+  }finally{button.disabled=false}
+}
+function renderAgenda(){
+  const list=$('#events')
+  list.replaceChildren()
+  if(!data.events?.length)list.append(element('p','Belum ada agenda. Tambahkan kegiatan untuk kalender siswa.'))
+  for(const item of data.events||[]){
+    const row=element('article',''),info=element('div',''),actions=element('div','')
+    const day=new Date(item.date+'T12:00:00Z').toLocaleDateString('id-ID',{dateStyle:'long',timeZone:'UTC'})
+    const category=element('small',item.kind==='bali'?'Kalender Bali':'Akademik')
+    category.style.setProperty('--event-color',item.color)
+    info.append(category,element('b',item.title),element('p',day+' · '+item.start+(item.end?'–'+item.end:'')+' WITA'+(item.place?' · '+item.place:'')))
+    actions.className='actions'
+    const edit=element('button','Edit'),remove=element('button','Hapus')
+    edit.onclick=()=>editAgenda(item)
+    remove.onclick=async()=>{
+      if(!confirm('Hapus agenda “'+item.title+'” dari kalender siswa?'))return
+      try{
+        await requestPortal('event-delete',{id:item.id,revision:item.revision})
+        await api('list')
+        notify('Agenda dihapus.')
+      }catch{notify('Agenda gagal dihapus. Periksa versi terbaru.')}
+    }
+    actions.append(edit,remove)
     row.append(info,actions)
     list.append(row)
   }

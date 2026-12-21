@@ -222,5 +222,5 @@
   });
   window.addEventListener('pageshow',refresh)
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
-  setInterval(()=>{if(!document.hidden)refresh()},5000)
+  if(!preview)setInterval(()=>{if(!document.hidden)refresh()},10000)
 })()

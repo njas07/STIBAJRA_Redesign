@@ -488,7 +488,23 @@ if (hero && window.gsap) {
     toggle(paused);
     revealTitle();
     const drift = gsap.quickTo('.scenery','y',{duration:.45,ease:'power2.out'});
-    const scrollScene = () => !still.matches && drift(Math.min(scrollY,hero.offsetHeight)*.22);
+    let inView = true;
+    let frame = 0;
+    function syncHero() {
+      toggle(document.hidden || !inView || still.matches);
+    }
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncHero();
+    }).observe(hero);
+    document.addEventListener('visibilitychange',syncHero);
+    const scrollScene = () => {
+      if (frame || !inView || still.matches) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (inView && !still.matches) drift(scrollY * .22);
+      });
+    };
     window.addEventListener('scroll',scrollScene,{passive:true});
     scrollScene();
   }
@@ -876,13 +892,14 @@ for (const spaces of document.querySelectorAll('.spaces')) {
       onComplete: () => goTo(index + 1)
     });
     let linkHovered = false;
-    const sync = () => timer.paused(!visible || hovering || !!drag || !!movement || (link && (linkHovered || link.matches(':focus-visible'))) || spaces.matches(':focus-visible'));
+    const sync = () => timer.paused(document.hidden || !visible || hovering || !!drag || !!movement || (link && (linkHovered || link.matches(':focus-visible'))) || spaces.matches(':focus-visible'));
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible && write) write(slides[wrap(index) - 1], true, true);
       sync();
     });
     observer.observe(spaces);
+    document.addEventListener('visibilitychange',sync);
     const resize = new ResizeObserver(() => {
       drag = null;
       movement?.kill();
@@ -998,7 +1015,7 @@ function activityWriter(panel, link) {
   };
 }
 
-if (window.Lenis && window.gsap && window.ScrollTrigger) {
+if (document.body.classList.contains('home') && window.Lenis && window.gsap && window.ScrollTrigger) {
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     const lenis = new Lenis({lerp: .12, allowNestedScroll: true});
     const tick = seconds => lenis.raf(seconds * 1000);

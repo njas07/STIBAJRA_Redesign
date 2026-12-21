@@ -45,18 +45,58 @@ nav{flex-wrap:wrap;gap:4px 20px}
 .tools,.actions,.news-pair{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .tools{margin:24px 0;gap:20px}
 .tools a{color:var(--ink)}
-#posts{border-block:1px solid var(--line);overflow-wrap:anywhere}
-#posts>p{padding:32px 0}
-#posts article .actions{flex:0 0 auto;gap:8px}
+:is(#posts,#events){border-block:1px solid var(--line);overflow-wrap:anywhere}
+:is(#posts,#events)>p{padding:32px 0}
+:is(#posts,#events) article .actions{flex:0 0 auto;gap:8px}
 .actions button{padding:0 12px}
 .actions button:last-child{color:#ac2929}
 [data-theme=dark] .actions button:last-child{color:#ffacac}
-#publisher,#readers{width:min(600px,94%);max-height:90dvh;overflow:auto;overflow-wrap:anywhere;color-scheme:light}
-[data-theme=dark] :is(#publisher,#readers){color-scheme:dark}
-#publisher h2,#readers h2{margin:12px 0 20px}
-#publisher label{display:block;min-width:0;flex:1}
-#publisher :is(input,select,textarea){display:block;min-width:0;width:100%;padding:10px;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:10px;font:inherit;margin:4px 0 12px}
-#publisher [role=alert]{padding:0 0 12px}
-#publisher .news-pair:last-child{position:sticky;bottom:-24px;background:var(--card);padding:12px 0}
+:is(#publisher,#event-box),#readers{width:min(600px,94%);max-height:90dvh;overflow:auto;overflow-wrap:anywhere;color-scheme:light}
+[data-theme=dark] :is(:is(#publisher,#event-box),#readers){color-scheme:dark}
+:is(#publisher,#event-box) h2,#readers h2{margin:12px 0 20px}
+:is(#publisher,#event-box) label{display:block;min-width:0;flex:1}
+:is(#publisher,#event-box) :is(input,select,textarea){display:block;min-width:0;width:100%;padding:10px;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:10px;font:inherit;margin:4px 0 12px}
+:is(#publisher,#event-box) [role=alert]{padding:0 0 12px}
+:is(#publisher,#event-box) .news-pair:last-child{position:sticky;bottom:-24px;background:var(--card);padding:12px 0}
 #readers p{padding:4px 0}
-@media(max-width:480px){nav{font-size:13px;gap:4px 12px}#publisher,#readers{padding:16px}.actions button{padding:0 9px}.news-pair label{flex-basis:100%}}
+@media(max-width:480px){nav{font-size:13px;gap:4px 12px}:is(#publisher,#event-box),#readers{padding:16px}.actions button{padding:0 9px}.news-pair label{flex-basis:100%}}
+
+#events small::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--event-color);border:1px solid var(--line)}
+#event-box input[type=color]{height:46px;padding:5px}
+#searchNews{max-width:480px;background:var(--card)}
+#posts b,#events b{display:block;margin-block:4px}
+#posts,#events{background:var(--card);padding-inline:clamp(16px,3vw,32px);border:1px solid var(--line);border-radius:18px}
+article div{min-width:0;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #678bea;outline-offset:3px}
+@media(max-width:540px){
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+ nav a{text-align:center}
+ .tools{gap:12px;margin-block:16px}
+ .tools a{display:inline-flex;align-items:center;min-height:44px}
+ .actions{gap:6px}
+ .actions button{flex:1}
+}
+@media(prefers-reduced-motion:no-preference){
+ main section:not([hidden]),dialog[open]{animation:admin-in .2s ease-out}
+ button:not(#theme){transition:transform .15s ease}
+ button:active:not(#theme){transform:scale(.98)}
+}
+@keyframes admin-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+header{width:100%}
+header strong{white-space:nowrap}
+body{justify-items:stretch}
+main.wrap{padding-block:32px 72px}
+.identity{font-size:.9rem}
+nav a[aria-current]{color:var(--ink)}
+nav a:not([aria-current]){color:var(--muted)}
+#searchNews{min-height:48px;margin:0 0 0 auto;flex:1 1 240px}
+.tools{gap:16px}
+#news .tools,#agenda .tools{margin-block:24px}
+#posts>p,#events>p{text-align:center}
+@media(max-width:740px){
+ #searchNews{flex-basis:100%;max-width:none}
+ .tools{gap:8px 16px}
+ .tools a{font-size:13px}
+ #publisher .news-pair,#event-box .news-pair{align-items:stretch}
+ #publisher .news-pair label,#event-box .news-pair label{flex-basis:100%}
+}

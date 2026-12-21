@@ -1,34 +1,22 @@
 (() => {
   const get = id => document.getElementById(id);
-  // Preview only. Replace these stores with authenticated API calls before deployment.
-  const admin = new URLSearchParams(location.search).get('mode') === 'admin';
-  const schoolKey = 'stibajra.calendar.school.v1';
-  const personalKey = 'stibajra.calendar.personal.v1';
-  const key = admin ? schoolKey : personalKey;
+  const key = 'stibajra.calendar.personal.v1';
   const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Makassar'}).format(new Date());
   const parse = day => new Date(day + 'T12:00:00Z');
   const iso = date => date.toISOString().slice(0,10);
   const format = (date, options) => date.toLocaleDateString('id-ID',{...options,timeZone:'UTC'});
   const full = date => format(date,{dateStyle:'full'});
   const labels = {holiday:'Libur nasional',leave:'Cuti bersama',observance:'Peringatan',academic:'Akademik',bali:'Kalender Bali',personal:'Pengingat pribadi'};
-  const demo = [
-    {date:today, kind:'academic', title:'Pengarahan PKL', start:'08:00',end:'09:00',place:'Aula sekolah',color:'#5689e8',demo:true},
-    {date:today, kind:'bali', title:'Persiapan persembahyangan',start:'10:00',place:'Pura sekolah',color:'#2fae96',demo:true}
-  ];
   let selected = today, category = 'all', editing;
-  let school, personal;
+  let school = [], personal;
   const dialog = get('editor').content.firstElementChild;
   document.body.append(dialog);
   const form = dialog.querySelector('form');
   const fields = form.elements;
   const error = form.querySelector('[role=alert]');
   const add = get('add-event');
-  if (admin) {
-    document.querySelector('.cal-top h1').textContent = 'Panel kalender';
-    add.textContent = '+ Tambah agenda';
-  }
-  get('type-label').hidden = !admin;
-  fields.kind.disabled = !admin;
+  get("type-label").hidden = true;
+  fields.kind.disabled = true;
 
   function read(name, fallback) {
     const value = JSON.parse(localStorage.getItem(name) || 'null') ?? fallback;
@@ -37,14 +25,11 @@
   }
   function load() {
     try {
-      school = read(schoolKey,demo);
-      personal = admin ? [] : read(personalKey,[]);
+      personal = read(key,[]);
       add.disabled = false;
-      get('notice').textContent = admin
-        ? 'Demo admin. Perubahan agenda hanya berlaku di browser ini.'
-        : 'Agenda sekolah terkunci. Pengingat pribadi tersimpan di browser ini dan tetap terlihat di semua filter.';
+      get('notice').textContent = 'Agenda sekolah terkunci. Pengingat pribadi tersimpan di browser ini dan tetap terlihat di semua filter.';
     } catch {
-      school = personal = [];
+      personal = [];
       add.disabled = true;
       get('notice').textContent = 'Kalender tidak dapat membaca data. Periksa penyimpanan browser dan muat ulang.';
     }
@@ -109,11 +94,11 @@
       const row = node('div','');
       const isSchool = school.includes(item);
       const fixed = official.includes(item);
-      const meta = node('div',labels[item.kind]+(item.demo?' · Contoh':'')+(fixed || isSchool && !admin?' · Terkunci':''),'event-meta');
+      const meta = node('div',labels[item.kind]+(item.demo?' · Contoh':'')+(fixed || isSchool?' · Terkunci':''),'event-meta');
       meta.prepend(mark(item));
       row.append(meta,node('h3',item.title),node('p',fixed ? 'Sepanjang hari' : item.start+(item.end?' – '+item.end:'')+' WITA'+(item.place?' · '+item.place:'')));
       if (item.notes) row.append(node('p',item.notes));
-      if (!fixed && admin === isSchool) {
+      if (!fixed && !isSchool) {
         const tools = node('div','','cal-tools');
         const edit = node('button','Ubah'), remove = node('button','Hapus');
         edit.onclick = () => openEditor(item);
@@ -142,7 +127,7 @@
   const alignFilter = setupGlassFilter(categories, tab => filter(tab.dataset.kind));
   let typingTimer;
   function updateHeading() {
-    if (admin) return;
+
     const title = {all:'Kalender',academic:'Kalender Akademik',bali:'Kalender Bali'}[category];
     clearTimeout(typingTimer);
     heading.setAttribute('aria-label',title);
@@ -180,15 +165,15 @@
     editing = item;
     form.reset();
     error.textContent = '';
-    get('edit-heading').textContent = (item?'Ubah ':'Tambah ')+(admin?'agenda':'pengingat');
-    const data = item || {date:selected,start:'08:00',color:admin?'#5689e8':'#d49635',kind:category === 'bali'?'bali':'academic'};
+    get('edit-heading').textContent = (item?'Ubah ':'Tambah ')+'pengingat';
+    const data = item || {date:selected,start:'08:00',color:'#d49635',kind:category === 'bali'?'bali':'academic'};
     for (const name of ['date','start','end','place','notes','title','color','kind']) {
       if (data[name]) fields.namedItem(name).value = data[name];
     }
     dialog.showModal();
   }
   function save(old, item) {
-    const source = admin ? school : personal;
+    const source = personal;
     if (old && !source.includes(old)) {
       error.textContent = 'Agenda berubah di tab lain. Tutup lalu buka kembali.';
       return;
@@ -203,7 +188,7 @@
     }
     if (item) {
       selected = item.date;
-      if (admin && category !== 'all') filter(item.kind);
+
       dialog.close();
     }
     load();
@@ -215,7 +200,7 @@
       error.textContent = 'Jam selesai harus setelah jam mulai.';
       return;
     }
-    if (!admin) item.kind = 'personal';
+    item.kind = 'personal';
     save(editing,item);
   };
   get('cancel-edit').onclick = () => dialog.close();
@@ -225,7 +210,25 @@
   get('today').onclick = () => choose(today);
 
   window.addEventListener('storage',e => {
-    if (!e.key || e.key === schoolKey || e.key === personalKey) load();
+    if (!e.key || e.key === key) load();
   });
   load();
+  let syncing = false;
+  async function syncSchool(){
+    if (syncing || document.hidden) return;
+    syncing = true;
+    try {
+      const {events} = await requestPortal('calendar');
+      if (JSON.stringify(events) !== JSON.stringify(school)) {
+        school = events;
+        render();
+      }
+      get('sync-error').hidden = true;
+    } catch {
+      get('sync-error').hidden = false;
+    } finally { syncing = false; }
+  }
+  window.addEventListener('pageshow',syncSchool);
+  document.addEventListener('visibilitychange',syncSchool);
+  if (!preview) setInterval(syncSchool,10000);
 })();
