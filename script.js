@@ -410,7 +410,9 @@ const hero = $('.hero');
 if (hero && window.gsap) {
   const video = hero.querySelector('video');
   video.muted = true;
-  const photos = [...hero.querySelectorAll('img')];
+  const media = [video, ...hero.querySelectorAll('.scenery img')];
+  const locationLabel = hero.querySelector('.location');
+  const greeting = locationLabel.textContent;
   const reduced = still.matches;
   const title = hero.querySelector('h1');
   let titleTween, introTimeline;
@@ -432,23 +434,19 @@ if (hero && window.gsap) {
     gsap.killTweensOf('.scenery');
     gsap.set('.scenery',{y:0});
   });
-  let index = -1, paused = reduced, timer, slide;
+  let index = 0, paused = reduced, timer, slide;
 
   function schedule() {
-    timer?.kill();
     timer = gsap.delayedCall(6, () => change(1)).paused(paused);
   }
   function change(direction) {
     slide?.progress(1);
-    const old = index < 0 ? video : photos[index];
-    if (index < 0) {
-      video.pause();
-      $('.location').textContent = 'Jimbaran, Bali';
-      index = direction > 0 ? 0 : photos.length - 1;
-    } else {
-      index = (index + direction + photos.length) % photos.length;
-    }
-    const next = photos[index];
+    timer?.kill();
+    const old = media[index];
+    if (old === video) video.pause();
+    index = (index + direction + media.length) % media.length;
+    const next = media[index];
+    locationLabel.textContent = next === video ? greeting : 'Jimbaran, Bali';
     next.hidden = false;
     slide = gsap.timeline({
       defaults:{duration:still.matches ? 0 : 1.15,ease:'power3.inOut'},
@@ -456,18 +454,25 @@ if (hero && window.gsap) {
     });
     slide.to(old,{xPercent:-100*direction},0)
          .fromTo(next,{xPercent:100*direction},{xPercent:0},0);
-    schedule();
+    if (next === video) {
+      video.currentTime = 0;
+      toggle(paused);
+    } else {
+      schedule();
+    }
   }
   function toggle(stop) {
     paused = stop;
-    if (index >= 0) timer.paused(paused);
+    if (media[index] !== video) timer.paused(paused);
     else if (paused) video.pause();
-    else video.play().catch(() => {
-      if (index >= 0 || paused) return;
+    else video.play().catch(error => {
+      if (error.name === 'AbortError' || media[index] !== video || paused) return;
       change(1);
     });
   }
-  video.onended = () => change(1);
+  video.onended = () => {
+    if (media[index] === video && video.ended) change(1);
+  };
   let start;
   hero.addEventListener('touchstart', e => { start = e.touches[0]; }, {passive:true});
   hero.addEventListener('touchend', e => {
