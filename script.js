@@ -192,7 +192,8 @@ programs.innerHTML = `
   <a href="https://smktibg-jimbaran.sch.id/jurusan-tjkt/">TJKT (Teknik Jaringan Komputer dan Telekomunikasi)</a>
   <a href="https://smktibg-jimbaran.sch.id/jurusan-dkv/">DKV (Desain Komunikasi Visual)</a>
   <a href="https://smktibg-jimbaran.sch.id/jurusan-akl/">AKL (Akuntansi dan Keuangan Lembaga)</a>
-  <a href="https://smktibg-jimbaran.sch.id/jurusan-bisnis-digital/">BD (Bisnis Digital)</a>`;
+  <a href="https://smktibg-jimbaran.sch.id/jurusan-bisnis-digital/">BD (Bisnis Digital)</a>
+  <a href="index.html#pg">PG (Pengembangan Gim)</a>`;
 programLink.after(programs);
 const highlight = document.createElement('span');
 highlight.className = 'lens';
@@ -372,7 +373,7 @@ document.querySelectorAll('.filters').forEach(group => {
 });
 
 // Simulasi lokal tanpa penyimpanan data siswa.
-const modal = $('dialog');
+const modal = $('#modalTitle')?.closest('dialog');
 if (modal) {
   function show(title, message, apply = false) {
     $('#modalTitle').textContent = title;
@@ -1027,3 +1028,5 @@ if (document.body.classList.contains('home') && window.Lenis && window.gsap && w
     };
   });
 }
+
+document.getElementById('pg')?.addEventListener('click', () => document.getElementById('pg-info').showModal());

@@ -346,7 +346,7 @@ html:has(body.home) {--header-height:68px;scroll-padding-top:var(--header-height
 .courses,.school-story,.spaces {display:grid;gap:clamp(16px,1.5vw,24px);margin-top:clamp(16px,2vw,32px)}
 #jurusan {background:#0B0F1E;--ink:#F5EBD7;--muted:#A9B0C6;color:var(--ink)}
 #jurusan .courses {gap:clamp(12px,1.45vw,20px)}
-.courses {grid-template-columns:repeat(5,minmax(0,1fr))}
+.courses {grid-template-columns:repeat(6,minmax(0,1fr))}
 .course:nth-child(1),.profile-ribbon span:nth-child(1) {--tone:#4C8DFF}
 .course:nth-child(2),.profile-ribbon span:nth-child(2) {--tone:#2DD4BF}
 .course:nth-child(3),.profile-ribbon span:nth-child(3) {--tone:#F06BC1}
@@ -359,9 +359,9 @@ html:has(body.home) {--header-height:68px;scroll-padding-top:var(--header-height
  background:radial-gradient(ellipse 78% 45% at 50% 96%, color-mix(in srgb,var(--tone) 17%,transparent),transparent),#1A2038;
  color:var(--ink);overflow-wrap:anywhere
 }
-.course h3 {font-size:1.6rem;font-weight:700;letter-spacing:-.025em}
-.course h3::after {content:"";display:block;background:var(--tone);width:26px;height:3px;border-radius:2px;margin:8px auto 0}
-.course p {font-size:clamp(.875rem,1.12vw,1rem);line-height:1.45;text-wrap:balance;margin:12px 0 8px;color:var(--muted)}
+.course :is(h3,strong) {font-size:1.6rem;font-weight:700;letter-spacing:-.025em}
+.course :is(h3,strong)::after {content:"";display:block;background:var(--tone);width:26px;height:3px;border-radius:2px;margin:8px auto 0}
+.course :is(p,span) {font-size:clamp(.875rem,1.12vw,1rem);line-height:1.45;text-wrap:balance;margin:12px 0 8px;color:var(--muted)}
 .course svg {color:var(--tone);width:90%;max-width:174px;aspect-ratio:190/150;margin-top:4px}
 .course .detail {stroke:var(--ink);stroke-width:5;fill:none}
 .course .tint {stroke:currentColor}
@@ -430,18 +430,16 @@ html:has(body.home) {--header-height:68px;scroll-padding-top:var(--header-height
  .course {transition:border-color .25s,translate .35s cubic-bezier(.2,.8,.2,1)}
 
 }
-@media(max-width:1040px){
- .courses {grid-template-columns:repeat(6,minmax(0,1fr))}
- .course {grid-column:span 2}
- .course:nth-child(4) {grid-column:2/span 2}
+@media(max-width:1152px){
+ .courses {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:740px){
  .spaces,.courses {grid-template-columns:1fr}
- .course,.course:nth-child(4) {grid-column:auto;display:grid;min-height:0;background-position:center;background:radial-gradient(ellipse 36% 80% at 82% 62%,color-mix(in srgb,var(--tone) 16%,transparent),transparent),#1A2038;grid-template-columns:1fr 32%;text-align:left;padding:16px;column-gap:10px}
+ .course {display:grid;min-height:0;background-position:center;background:radial-gradient(ellipse 36% 80% at 82% 62%,color-mix(in srgb,var(--tone) 16%,transparent),transparent),#1A2038;grid-template-columns:1fr 32%;text-align:left;padding:16px;column-gap:10px}
  .course svg {grid-area:1/2/3/3;margin:auto;max-width:120px}
- .course h3::after {margin:6px 0}
- .course h3 {font-size:1.18rem;align-self:end}
- .course p {margin:4px 0 0;align-self:start;text-wrap:pretty}
+ .course :is(h3,strong)::after {margin:6px 0}
+ .course :is(h3,strong) {font-size:1.18rem;align-self:end}
+ .course :is(p,span) {margin:4px 0 0;align-self:start;text-wrap:pretty}
 
  .spaces figcaption {font-size:1rem;padding:44px 16px 14px}
 }
@@ -475,7 +473,15 @@ html.lenis {scroll-behavior:auto!important}
  .activity-copy {gap:12px}
 }
 .home .explore #prestasi-siswa {background:var(--navy)}
-#prestasi-siswa .activity-gallery {width:66.6667%;justify-self:center}
+#prestasi-siswa .activity-gallery {width:100%;max-width:432px;justify-self:center}
+#prestasi-siswa .activity-copy {min-width:0}
+#prestasi-siswa .activity p {text-wrap:pretty}
+@media(min-width:801px){
+ #prestasi-siswa .activity {grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);padding-inline:max(var(--pad),(100% - 1032px)/2)}
+ #prestasi-siswa .activity-copy {gap:20px;padding-bottom:48px}
+ #prestasi-siswa .activity p {font-size:clamp(1.0625rem,1.45vw,1.25rem);line-height:1.6}
+ #prestasi-siswa .activity h2 {font-size:clamp(2.25rem,4.25vw,3.75rem);text-wrap:balance}
+}
 #prestasi-siswa .spaces img {aspect-ratio:1}
 @media(max-width:800px){
  #prestasi-siswa .activity-gallery {max-width:calc(560px * 2 / 3)}
@@ -674,4 +680,16 @@ html.lenis {scroll-behavior:auto!important}
 [data-theme=dark] :is(.calendar,.notices) .school-map {background:#111a30}
 @media(max-width:880px){
  :is(.calendar,.notices) .school-footer {gap:0;padding-inline:18px}
+}
+
+.course:nth-child(6),.profile-ribbon span:nth-child(6) {--tone:#b69afa}
+#pg {font:inherit;cursor:pointer;scroll-margin-top:calc(var(--header-height) + 24px)}
+#pg:target {border-color:var(--tone)}
+#pg-info {margin:auto;width:min(92%,440px);border:1px solid var(--line);padding:28px;border-radius:20px;background:var(--panel);color:var(--ink)}
+#pg-info p {margin:16px 0 24px;line-height:1.65;color:var(--muted)}
+#pg-info::backdrop {background:rgb(4 9 20 / 72%)}
+@media(min-width:741px){
+ .course {display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:start}
+ .course svg {align-self:end;width:min(100%,156px)}
+ .course :is(p,span) {max-width:23ch}
 }
